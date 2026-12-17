@@ -50,10 +50,17 @@
 
     .about-img-card { background: linear-gradient(135deg, #10b981, #06b6d4); }
     
-    /* Floating Animations */
+    /* Floating & Showcase Visual Animations */
     @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes drawCurve { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+    @keyframes gaugeSweep { from { stroke-dashoffset: 330; } to { stroke-dashoffset: 72; } }
+    @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes pulseTravel { 0% { offset-distance: 0%; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
     .float-anim { animation: floatY 6s ease-in-out infinite; }
     .float-anim-2 { animation: floatY 7s ease-in-out infinite; animation-delay: -2s; }
+    .anim-draw-curve { stroke-dasharray: 420; animation: drawCurve 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-gauge { stroke-dasharray: 330; animation: gaugeSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-bar { transform-origin: bottom; animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 </style>
 @endpush
@@ -283,362 +290,231 @@
     </section>
 
     {{-- =============================================
-         SECTION 5: EDITORIAL INTERACTIVE CLINICAL WORKSPACE
+         SECTION 5: SIMPLE ANIMATED PORTAL SHOWCASE
     ============================================== --}}
-    <section id="video-demo" class="py-24 sm:py-32 bg-white border-t border-slate-100"
-             x-data="{
-                tab: 'kader',
-                usia: 18,
-                berat: 10.2,
-                tinggi: 80.5,
-                signOff: 'pending',
-                visitIdx: 4,
-                auditFilter: 'all',
-                copied: false,
-                visits: [
-                    { bln: 'Bln 6', bb: '7.6 kg', tb: '67.2 cm', z: '+0.12 SD', ket: 'ASI Eksklusif tuntas' },
-                    { bln: 'Bln 8', bb: '8.3 kg', tb: '70.1 cm', z: '+0.18 SD', ket: 'MP-ASI adekuat' },
-                    { bln: 'Bln 10', bb: '9.0 kg', tb: '73.0 cm', z: '+0.21 SD', ket: 'Kenaikan sesuai jalur' },
-                    { bln: 'Bln 12', bb: '9.6 kg', tb: '75.8 cm', z: '+0.19 SD', ket: 'Imunisasi lengkap' },
-                    { bln: 'Bln 14', bb: '10.1 kg', tb: '78.2 cm', z: '+0.24 SD', ket: 'Gizi Baik & Normal' }
-                ],
-                audits: [
-                    { type: 'update', msg: 'Update ambang batas prevalensi stunting nasional', actor: 'Super Admin', time: '2 mnt lalu' },
-                    { type: 'create', msg: 'Tambah unit Posyandu Melati Sejahtera', actor: 'Puskesmas Kuta Alam', time: '14 mnt lalu' },
-                    { type: 'update', msg: 'Validasi klinis sesi Posyandu Bunga Tanjung VII', actor: 'dr. Cut Nyak Sarah', time: '28 mnt lalu' },
-                    { type: 'create', msg: 'Registrasi balita baru — Muhammad Al-Fatih', actor: 'Kader Lampulo', time: '1 jam lalu' }
-                ],
-                zScoreTbu() {
-                    const expectedHeight = 65 + (this.usia * 0.92);
-                    const sd = 3.1;
-                    return ((this.tinggi - expectedHeight) / sd).toFixed(2);
-                },
-                zScoreBbu() {
-                    const expectedWeight = 6.8 + (this.usia * 0.21);
-                    const sd = 1.15;
-                    return ((this.berat - expectedWeight) / sd).toFixed(2);
-                },
-                statusGizi() {
-                    const zt = parseFloat(this.zScoreTbu());
-                    const zb = parseFloat(this.zScoreBbu());
-                    if (zt < -2.0) return { label: 'Indikasi Stunting', tone: 'rose', note: 'TB/U di bawah -2 SD, perlu validasi Puskesmas.' };
-                    if (zt < -1.0 || zb < -1.5) return { label: 'Perlu Pemantauan', tone: 'amber', note: 'Mendekati ambang risiko, jadwalkan PMT.' };
-                    return { label: 'Pertumbuhan Normal', tone: 'emerald', note: 'Berada pada rentang kurva normal WHO 2006.' };
-                },
-                rulerPct() {
-                    const z = parseFloat(this.zScoreTbu());
-                    const clamped = Math.max(-3.5, Math.min(2.5, z));
-                    return ((clamped + 3.5) / 6.0) * 100;
-                },
-                demoEmail() {
-                    return this.tab === 'kader' ? 'kader@nutrigen.com'
-                        : this.tab === 'puskesmas' ? 'puskesmas@nutrigen.com'
-                        : this.tab === 'ibu' ? 'ibu1@nutrigen.com'
-                        : 'kemenkes@nutrigen.go.id';
-                },
-                copyEmail() {
-                    if (navigator.clipboard) navigator.clipboard.writeText(this.demoEmail());
-                    this.copied = true;
-                    setTimeout(() => this.copied = false, 1800);
-                }
-             }">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <section id="video-demo" class="py-24 sm:py-32 bg-white border-t border-slate-100" x-data="{ tab: 'kader' }">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8">
 
-                {{-- Left Editorial Rail --}}
-                <div class="lg:col-span-5">
-                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-[-0.03em] leading-[1.12] mb-5">
-                        Empat peran. Satu alur klinis yang saling mengunci.
-                    </h2>
-                    <p class="text-slate-500 text-base leading-relaxed mb-10 max-w-md">
-                        Uji langsung mekanisme kerja tiap portal sebelum masuk ke sistem — mulai dari kalkulasi Z-Score hingga penandatanganan tautan Buku KIA.
-                    </p>
+            {{-- Clean Centered Heading --}}
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-[-0.03em] leading-tight mb-3">
+                    Satu Alur. Empat Peran.
+                </h2>
+                <p class="text-slate-500 text-base sm:text-lg font-medium">
+                    Pilih peran di bawah untuk melihat bagaimana NutriGen bekerja.
+                </p>
+            </div>
 
-                    {{-- Clean Hairline Role Switcher --}}
-                    <div class="divide-y divide-slate-200 border-y border-slate-200">
-                        <button type="button" @click="tab = 'kader'"
-                                class="w-full py-4 text-left flex items-start justify-between gap-4 transition-colors group">
-                            <div>
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-2 h-2 rounded-full transition-colors" :class="tab === 'kader' ? 'bg-emerald-600' : 'bg-slate-300 group-hover:bg-slate-400'"></span>
-                                    <span class="text-base font-bold transition-colors" :class="tab === 'kader' ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-800'">Kader Posyandu</span>
-                                </div>
-                                <p class="text-sm text-slate-500 mt-1 pl-4.5" x-show="tab === 'kader'">Simulasi input antropometri &amp; perhitungan Z-Score WHO real-time.</p>
-                            </div>
-                            <span class="text-xs font-mono tabular-nums pt-1" :class="tab === 'kader' ? 'text-emerald-700 font-bold' : 'text-slate-400'">/kader</span>
-                        </button>
+            {{-- Minimal Pill Switcher --}}
+            <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+                @foreach([
+                    ['id' => 'kader', 'label' => 'Kader Posyandu'],
+                    ['id' => 'puskesmas', 'label' => 'Puskesmas'],
+                    ['id' => 'ibu', 'label' => 'Orang Tua'],
+                    ['id' => 'admin', 'label' => 'Super Admin'],
+                ] as $item)
+                <button type="button" @click="tab = '{{ $item['id'] }}'"
+                        :class="tab === '{{ $item['id'] }}'
+                            ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/15 -translate-y-0.5'
+                            : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'"
+                        class="px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300">
+                    {{ $item['label'] }}
+                </button>
+                @endforeach
+            </div>
 
-                        <button type="button" @click="tab = 'puskesmas'"
-                                class="w-full py-4 text-left flex items-start justify-between gap-4 transition-colors group">
-                            <div>
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-2 h-2 rounded-full transition-colors" :class="tab === 'puskesmas' ? 'bg-emerald-600' : 'bg-slate-300 group-hover:bg-slate-400'"></span>
-                                    <span class="text-base font-bold transition-colors" :class="tab === 'puskesmas' ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-800'">Ahli Gizi Puskesmas</span>
-                                </div>
-                                <p class="text-sm text-slate-500 mt-1 pl-4.5" x-show="tab === 'puskesmas'">Tinjau hasil timbang kader, setujui atau minta pengukuran ulang.</p>
-                            </div>
-                            <span class="text-xs font-mono tabular-nums pt-1" :class="tab === 'puskesmas' ? 'text-emerald-700 font-bold' : 'text-slate-400'">/puskesmas</span>
-                        </button>
+            {{-- Single Spacious Visual Stage --}}
+            <div class="relative rounded-[2.25rem] bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 border border-slate-200/80 p-8 sm:p-12 lg:p-14 shadow-[0_28px_70px_-24px_rgba(16,185,129,0.22)] overflow-hidden">
 
-                        <button type="button" @click="tab = 'ibu'"
-                                class="w-full py-4 text-left flex items-start justify-between gap-4 transition-colors group">
-                            <div>
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-2 h-2 rounded-full transition-colors" :class="tab === 'ibu' ? 'bg-emerald-600' : 'bg-slate-300 group-hover:bg-slate-400'"></span>
-                                    <span class="text-base font-bold transition-colors" :class="tab === 'ibu' ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-800'">Orang Tua (Buku KIA Digital)</span>
-                                </div>
-                                <p class="text-sm text-slate-500 mt-1 pl-4.5" x-show="tab === 'ibu'">Pantau kurva pertumbuhan anak melalui tautan bertanda tangan digital.</p>
-                            </div>
-                            <span class="text-xs font-mono tabular-nums pt-1" :class="tab === 'ibu' ? 'text-emerald-700 font-bold' : 'text-slate-400'">/portal-ibu</span>
-                        </button>
-
-                        <button type="button" @click="tab = 'admin'"
-                                class="w-full py-4 text-left flex items-start justify-between gap-4 transition-colors group">
-                            <div>
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-2 h-2 rounded-full transition-colors" :class="tab === 'admin' ? 'bg-emerald-600' : 'bg-slate-300 group-hover:bg-slate-400'"></span>
-                                    <span class="text-base font-bold transition-colors" :class="tab === 'admin' ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-800'">Super Admin Dinkes</span>
-                                </div>
-                                <p class="text-sm text-slate-500 mt-1 pl-4.5" x-show="tab === 'admin'">Rekap prevalensi lintas kecamatan &amp; jejak audit aktivitas sistem.</p>
-                            </div>
-                            <span class="text-xs font-mono tabular-nums pt-1" :class="tab === 'admin' ? 'text-emerald-700 font-bold' : 'text-slate-400'">/super-admin</span>
-                        </button>
+                {{-- TAB 1: KADER --}}
+                <div x-show="tab === 'kader'"
+                     x-transition:enter="transition ease-out duration-400"
+                     x-transition:enter-start="opacity-0 translate-y-3"
+                     x-transition:enter-end="opacity-100 translate-y-0"
+                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">01 · Kader Posyandu</span>
+                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Catat timbang dalam hitungan detik
+                        </h3>
+                        <p class="text-slate-500 text-base leading-relaxed">
+                            Input berat dan tinggi badan balita langsung terhitung otomatis ke standar Z-Score WHO 2006.
+                        </p>
+                        <div class="pt-2">
+                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 transition-all duration-300">
+                                Coba Portal Kader
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
                     </div>
 
-                    {{-- Direct Action & Demo Account Bar --}}
-                    <div class="mt-8 flex flex-wrap items-center gap-3">
-                        <a href="{{ route('login') }}"
-                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-sm font-bold transition-colors">
-                            Masuk ke Aplikasi
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                        </a>
-                        <button type="button" @click="copyEmail()"
-                                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-mono transition-colors">
-                            <span x-text="copied ? 'Tersalin: ' + demoEmail() : demoEmail()"></span>
-                        </button>
+                    <div class="lg:col-span-7 flex items-center justify-center relative min-h-[260px]">
+                        {{-- Floating Weight Chip --}}
+                        <div class="float-anim absolute top-2 left-4 sm:left-10 bg-white px-4 py-2.5 rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-100 z-20">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Berat Badan</p>
+                            <p class="text-lg font-black text-slate-900 tabular-nums">10.1 kg</p>
+                        </div>
+
+                        {{-- Animated Radial Z-Score Gauge --}}
+                        <div class="relative w-56 h-56 flex items-center justify-center">
+                            <svg viewBox="0 0 140 140" class="w-full h-full -rotate-90">
+                                <circle cx="70" cy="70" r="52" fill="none" stroke="#e2e8f0" stroke-width="12" />
+                                <circle cx="70" cy="70" r="52" fill="none" stroke="url(#kaderGrad)" stroke-width="12" stroke-linecap="round"
+                                        :class="tab === 'kader' ? 'anim-gauge' : ''" />
+                                <defs>
+                                    <linearGradient id="kaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#10b981" />
+                                        <stop offset="100%" stop-color="#06b6d4" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span class="text-3xl font-black text-slate-900 tabular-nums">+0.24</span>
+                                <span class="text-xs font-bold text-emerald-600 mt-0.5">Z-Score Normal</span>
+                            </div>
+                        </div>
+
+                        {{-- Floating Height Chip --}}
+                        <div class="float-anim-2 absolute bottom-2 right-4 sm:right-10 bg-white px-4 py-2.5 rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-100 z-20">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tinggi Badan</p>
+                            <p class="text-lg font-black text-slate-900 tabular-nums">78.2 cm</p>
+                        </div>
                     </div>
                 </div>
 
-                {{-- Right Interactive Clinical Stage --}}
-                <div class="lg:col-span-7">
-                    <div class="bg-[#0B1120] text-white rounded-3xl p-6 sm:p-9 shadow-[0_28px_60px_-15px_rgba(15,23,42,0.28)]">
+                {{-- TAB 2: PUSKESMAS --}}
+                <div x-show="tab === 'puskesmas'" style="display: none;"
+                     x-transition:enter="transition ease-out duration-400"
+                     x-transition:enter-start="opacity-0 translate-y-3"
+                     x-transition:enter-end="opacity-100 translate-y-0"
+                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-teal-600">02 · Puskesmas</span>
+                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Validasi klinis yang presisi &amp; cepat
+                        </h3>
+                        <p class="text-slate-500 text-base leading-relaxed">
+                            Ahli gizi meninjau sesi Posyandu dan menyetujui status gizi anak sebelum rapor dikirim ke orang tua.
+                        </p>
+                        <div class="pt-2">
+                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-lg shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300">
+                                Coba Portal Puskesmas
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
 
-                        {{-- STAGE 1: KADER LIVE Z-SCORE SIMULATOR --}}
-                        <div x-show="tab === 'kader'" class="space-y-8">
-                            <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-5">
-                                <div>
-                                    <p class="text-xs font-mono text-emerald-400">SIMULATOR ANTROPOMETRI WHO 2006</p>
-                                    <h3 class="text-xl font-bold text-white mt-1">Hitung Z-Score Saat Penimbangan</h3>
-                                </div>
-                                <span class="text-xs font-mono text-slate-400" x-text="'Pass: password'"></span>
+                    <div class="lg:col-span-7 flex items-center justify-center min-h-[260px]">
+                        <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+                            <div class="float-anim bg-white px-6 py-5 rounded-3xl shadow-md border border-slate-100 text-center w-44">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3 font-black text-sm">1</div>
+                                <p class="text-sm font-extrabold text-slate-800">Data Kader</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Menunggu Review</p>
                             </div>
 
-                            {{-- Big Live Z-Score Readout --}}
-                            <div class="flex flex-wrap items-end justify-between gap-6">
-                                <div>
-                                    <p class="text-xs text-slate-400 mb-1">Estimasi Z-Score TB/U</p>
-                                    <div class="flex items-baseline gap-3">
-                                        <span class="text-5xl sm:text-6xl font-black tracking-tight tabular-nums"
-                                              :class="statusGizi().tone === 'rose' ? 'text-rose-400' : statusGizi().tone === 'amber' ? 'text-amber-300' : 'text-emerald-400'"
-                                              x-text="(parseFloat(zScoreTbu()) > 0 ? '+' : '') + zScoreTbu()"></span>
-                                        <span class="text-lg font-bold text-slate-400">SD</span>
-                                    </div>
-                                </div>
-                                <div class="text-left sm:text-right">
-                                    <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold"
-                                          :class="statusGizi().tone === 'rose' ? 'bg-rose-500/20 text-rose-300' : statusGizi().tone === 'amber' ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-300'"
-                                          x-text="statusGizi().label"></span>
-                                    <p class="text-xs text-slate-400 mt-2 max-w-xs" x-text="statusGizi().note"></p>
-                                </div>
+                            <div class="flex items-center gap-1.5 text-emerald-500">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </div>
 
-                            {{-- WHO SD Ruler --}}
-                            <div>
-                                <div class="relative h-3 rounded-full bg-white/10 overflow-hidden">
-                                    <div class="absolute inset-y-0 left-0 w-[25%] bg-rose-500/40"></div>
-                                    <div class="absolute inset-y-0 left-[25%] w-[16%] bg-amber-400/35"></div>
-                                    <div class="absolute inset-y-0 left-[41%] right-0 bg-emerald-500/35"></div>
-                                    <div class="absolute top-0 bottom-0 w-1.5 rounded-full bg-white shadow transition-all duration-150"
-                                         :style="'left: calc(' + rulerPct() + '% - 3px)'"></div>
+                            <div class="float-anim-2 bg-slate-900 text-white px-6 py-5 rounded-3xl shadow-xl text-center w-44 relative">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                                 </div>
-                                <div class="flex justify-between text-[11px] font-mono text-slate-400 tabular-nums mt-2">
-                                    <span>-3 SD</span>
-                                    <span>-2 SD (Batas Stunting)</span>
-                                    <span>0 SD (Median)</span>
-                                    <span>+2 SD</span>
-                                </div>
+                                <p class="text-sm font-extrabold">Tervalidasi</p>
+                                <p class="text-xs text-emerald-300 mt-0.5">Rapor KIA Terbit</p>
                             </div>
+                        </div>
+                    </div>
+                </div>
 
-                            {{-- Interactive Sliders --}}
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 border-t border-white/10">
-                                <div>
-                                    <div class="flex justify-between text-xs mb-2">
-                                        <span class="text-slate-400">Usia Anak</span>
-                                        <span class="font-mono font-bold tabular-nums text-white" x-text="usia + ' bln'"></span>
-                                    </div>
-                                    <input type="range" min="6" max="36" step="1" x-model="usia" class="w-full accent-emerald-400 cursor-pointer">
+                {{-- TAB 3: ORANG TUA --}}
+                <div x-show="tab === 'ibu'" style="display: none;"
+                     x-transition:enter="transition ease-out duration-400"
+                     x-transition:enter-start="opacity-0 translate-y-3"
+                     x-transition:enter-end="opacity-100 translate-y-0"
+                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-cyan-600">03 · Orang Tua (E-KIA)</span>
+                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Pantau kurva anak dari WhatsApp
+                        </h3>
+                        <p class="text-slate-500 text-base leading-relaxed">
+                            Orang tua membuka tautan unik bertanda tangan digital untuk melihat grafik pertumbuhan WHO secara aman.
+                        </p>
+                        <div class="pt-2">
+                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow-lg shadow-cyan-500/25 hover:-translate-y-0.5 transition-all duration-300">
+                                Coba Portal Ibu
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 flex items-center justify-center min-h-[260px]">
+                        <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-xl shadow-cyan-500/10 border border-slate-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold text-slate-500">Kurva Pertumbuhan WHO</span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Normal</span>
+                            </div>
+                            <svg viewBox="0 0 320 120" class="w-full h-36 overflow-visible">
+                                <rect x="0" y="22" width="320" height="62" rx="10" fill="#ecfdf5" />
+                                <path d="M 16 92 C 80 78, 160 58, 300 28" fill="none" stroke="url(#curveGrad)" stroke-width="4" stroke-linecap="round"
+                                      :class="tab === 'ibu' ? 'anim-draw-curve' : ''" />
+                                <circle cx="300" cy="28" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2.5" />
+                                <circle cx="300" cy="28" r="11" fill="#10b981" opacity="0.25" class="animate-ping" />
+                                <defs>
+                                    <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#06b6d4" />
+                                        <stop offset="100%" stop-color="#10b981" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- TAB 4: SUPER ADMIN --}}
+                <div x-show="tab === 'admin'" style="display: none;"
+                     x-transition:enter="transition ease-out duration-400"
+                     x-transition:enter-start="opacity-0 translate-y-3"
+                     x-transition:enter-end="opacity-100 translate-y-0"
+                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-slate-500">04 · Super Admin</span>
+                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Kendali penuh lintas wilayah
+                        </h3>
+                        <p class="text-slate-500 text-base leading-relaxed">
+                            Pantau capaian penimbangan seluruh Puskesmas, kelola master data, dan awasi log aktivitas sistem.
+                        </p>
+                        <div class="pt-2">
+                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-emerald-700 text-white text-sm font-bold shadow-lg shadow-slate-900/20 hover:-translate-y-0.5 transition-all duration-300">
+                                Coba Super Admin
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 flex items-center justify-center min-h-[260px]">
+                        <div class="w-full max-w-md bg-white rounded-3xl p-7 shadow-xl shadow-slate-200/70 border border-slate-100">
+                            <div class="flex items-end justify-center gap-6 h-40">
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-xs font-black text-emerald-600 tabular-nums">92%</span>
+                                    <div class="w-12 rounded-2xl bg-gradient-to-t from-emerald-500 to-teal-400 h-[85%]" :class="tab === 'admin' ? 'anim-bar' : ''"></div>
+                                    <span class="text-[11px] font-bold text-slate-400">Lampulo</span>
                                 </div>
-                                <div>
-                                    <div class="flex justify-between text-xs mb-2">
-                                        <span class="text-slate-400">Tinggi / Panjang</span>
-                                        <span class="font-mono font-bold tabular-nums text-white" x-text="parseFloat(tinggi).toFixed(1) + ' cm'"></span>
-                                    </div>
-                                    <input type="range" min="62" max="102" step="0.5" x-model="tinggi" class="w-full accent-emerald-400 cursor-pointer">
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-xs font-black text-teal-600 tabular-nums">85%</span>
+                                    <div class="w-12 rounded-2xl bg-gradient-to-t from-teal-500 to-cyan-400 h-[72%]" :class="tab === 'admin' ? 'anim-bar' : ''"></div>
+                                    <span class="text-[11px] font-bold text-slate-400">Peunayong</span>
                                 </div>
-                                <div>
-                                    <div class="flex justify-between text-xs mb-2">
-                                        <span class="text-slate-400">Berat Badan</span>
-                                        <span class="font-mono font-bold tabular-nums text-white" x-text="parseFloat(berat).toFixed(1) + ' kg'"></span>
-                                    </div>
-                                    <input type="range" min="6" max="16" step="0.1" x-model="berat" class="w-full accent-emerald-400 cursor-pointer">
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-xs font-black text-cyan-600 tabular-nums">78%</span>
+                                    <div class="w-12 rounded-2xl bg-gradient-to-t from-cyan-500 to-sky-400 h-[62%]" :class="tab === 'admin' ? 'anim-bar' : ''"></div>
+                                    <span class="text-[11px] font-bold text-slate-400">Bandar Baru</span>
                                 </div>
                             </div>
                         </div>
-
-                        {{-- STAGE 2: PUSKESMAS CLINICAL SIGN-OFF LEDGER --}}
-                        <div x-show="tab === 'puskesmas'" style="display: none;" class="space-y-7">
-                            <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-5">
-                                <div>
-                                    <p class="text-xs font-mono text-teal-300">LEMBAR VALIDASI KLINIS PUSKESMAS</p>
-                                    <h3 class="text-xl font-bold text-white mt-1">Khadijah Azzahra · Posyandu Bunga Tanjung VII</h3>
-                                </div>
-                                <span class="text-xs font-mono px-2.5 py-1 rounded-md"
-                                      :class="signOff === 'approved' ? 'bg-emerald-500/20 text-emerald-300' : signOff === 'rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-200'"
-                                      x-text="signOff === 'approved' ? 'APPROVED' : signOff === 'rejected' ? 'PERLU UKUR ULANG' : 'MENUNGGU VALIDASI'"></span>
-                            </div>
-
-                            <div class="grid grid-cols-3 gap-6 py-2">
-                                <div>
-                                    <p class="text-xs text-slate-400">Berat Badan</p>
-                                    <p class="text-2xl font-bold tabular-nums mt-1">8.4 <span class="text-sm font-normal text-slate-400">kg</span></p>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-400">Tinggi Badan</p>
-                                    <p class="text-2xl font-bold tabular-nums mt-1">73.5 <span class="text-sm font-normal text-slate-400">cm</span></p>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-400">Z-Score TB/U</p>
-                                    <p class="text-2xl font-bold tabular-nums text-rose-400 mt-1">-2.34 <span class="text-sm font-normal text-slate-400">SD</span></p>
-                                </div>
-                            </div>
-
-                            <div class="border-t border-white/10 pt-5 space-y-4">
-                                <p class="text-xs font-mono text-slate-400"
-                                   x-text="signOff === 'approved'
-                                        ? 'Divalidasi oleh dr. Cut Nyak Sarah, S.Gz — Tautan Buku KIA otomatis tercatat ke notification_logs.'
-                                        : signOff === 'rejected'
-                                        ? 'Dikembalikan ke Kader — Permintaan pengukuran ulang tinggi badan anak dikirim.'
-                                        : 'Pilih keputusan klinis di bawah untuk menguji alur persetujuan berjenjang:'"></p>
-
-                                <div class="flex flex-wrap gap-3">
-                                    <button type="button" @click="signOff = 'approved'"
-                                            class="px-5 py-2.5 rounded-xl text-xs font-bold transition-colors"
-                                            :class="signOff === 'approved' ? 'bg-emerald-500 text-slate-950' : 'bg-white/10 hover:bg-emerald-500 hover:text-slate-950 text-white'">
-                                        Setujui &amp; Terbitkan KIA
-                                    </button>
-                                    <button type="button" @click="signOff = 'rejected'"
-                                            class="px-5 py-2.5 rounded-xl text-xs font-bold transition-colors"
-                                            :class="signOff === 'rejected' ? 'bg-rose-500 text-white' : 'bg-white/10 hover:bg-rose-500 text-white'">
-                                        Minta Ukur Ulang
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- STAGE 3: DIGITAL BUKU KIA PAPER ARTIFACT --}}
-                        <div x-show="tab === 'ibu'" style="display: none;" class="space-y-6">
-                            <div class="flex flex-wrap items-baseline justify-between gap-3">
-                                <div>
-                                    <p class="text-xs font-mono text-cyan-300">PORTAL IBU · SIGNED URL</p>
-                                    <h3 class="text-xl font-bold text-white mt-1">Rapor Pertumbuhan Anak</h3>
-                                </div>
-                                <span class="text-[11px] font-mono text-slate-400">?balita=15&amp;signature=f13ca3...</span>
-                            </div>
-
-                            {{-- Tactile Cream Paper KIA Card --}}
-                            <div class="bg-[#FAFBF9] text-slate-900 rounded-2xl p-5 sm:p-6 space-y-5">
-                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
-                                    <div>
-                                        <p class="text-sm font-extrabold text-slate-900">Muhammad Al-Fatih Pratama</p>
-                                        <p class="text-xs text-slate-500" x-text="visits[visitIdx].bln + ' · ' + visits[visitIdx].ket"></p>
-                                    </div>
-                                    <div class="text-right font-mono tabular-nums">
-                                        <span class="text-sm font-bold text-emerald-700" x-text="visits[visitIdx].bb + ' / ' + visits[visitIdx].tb"></span>
-                                        <p class="text-[11px] text-slate-500" x-text="'BB/U ' + visits[visitIdx].z"></p>
-                                    </div>
-                                </div>
-
-                                {{-- Interactive Growth Curve Points --}}
-                                <div>
-                                    <svg viewBox="0 0 360 110" class="w-full h-28 overflow-visible">
-                                        <rect x="0" y="20" width="360" height="58" rx="4" fill="#ECFDF5" />
-                                        <line x1="0" y1="49" x2="360" y2="49" stroke="#A7F3D0" stroke-dasharray="4 4" stroke-width="1.2" />
-                                        <polyline fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                                                  points="28,82 104,70 180,58 256,47 332,34" />
-                                        <template x-for="(pt, i) in [[28,82],[104,70],[180,58],[256,47],[332,34]]" :key="i">
-                                            <g class="cursor-pointer" @click="visitIdx = i" @mouseenter="visitIdx = i">
-                                                <circle :cx="pt[0]" :cy="pt[1]" r="12" fill="transparent" />
-                                                <circle :cx="pt[0]" :cy="pt[1]" :r="visitIdx === i ? 6 : 4"
-                                                        :fill="visitIdx === i ? '#10B981' : '#0F766E'"
-                                                        stroke="#FAFBF9" stroke-width="2" />
-                                            </g>
-                                        </template>
-                                    </svg>
-                                    <div class="flex justify-between text-[11px] font-mono text-slate-500 px-3 mt-1">
-                                        <template x-for="(v, i) in visits" :key="i">
-                                            <button type="button" @click="visitIdx = i"
-                                                    :class="visitIdx === i ? 'text-emerald-700 font-bold underline underline-offset-4' : 'hover:text-slate-800'"
-                                                    x-text="v.bln"></button>
-                                        </template>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- STAGE 4: SUPER ADMIN COVERAGE & AUDIT LEDGER --}}
-                        <div x-show="tab === 'admin'" style="display: none;" class="space-y-7">
-                            <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-5">
-                                <div>
-                                    <p class="text-xs font-mono text-emerald-400">DINAS KESEHATAN · KONTROL NASIONAL</p>
-                                    <h3 class="text-xl font-bold text-white mt-1">Cakupan Wilayah &amp; Audit Log</h3>
-                                </div>
-                                <div class="flex gap-1.5 text-[11px] font-mono">
-                                    <button type="button" @click="auditFilter = 'all'" :class="auditFilter === 'all' ? 'bg-white text-slate-950 font-bold' : 'bg-white/10 text-slate-300'" class="px-2.5 py-1 rounded-md">SEMUA</button>
-                                    <button type="button" @click="auditFilter = 'create'" :class="auditFilter === 'create' ? 'bg-white text-slate-950 font-bold' : 'bg-white/10 text-slate-300'" class="px-2.5 py-1 rounded-md">CREATE</button>
-                                    <button type="button" @click="auditFilter = 'update'" :class="auditFilter === 'update' ? 'bg-white text-slate-950 font-bold' : 'bg-white/10 text-slate-300'" class="px-2.5 py-1 rounded-md">UPDATE</button>
-                                </div>
-                            </div>
-
-                            {{-- Coverage Strip --}}
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                                <div>
-                                    <div class="flex justify-between mb-1.5"><span class="text-slate-300">Bunga Tanjung VII</span><span class="font-mono tabular-nums text-emerald-400">92%</span></div>
-                                    <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-emerald-400 rounded-full w-[92%]"></div></div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1.5"><span class="text-slate-300">Melati Sejahtera</span><span class="font-mono tabular-nums text-teal-300">85%</span></div>
-                                    <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-teal-400 rounded-full w-[85%]"></div></div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1.5"><span class="text-slate-300">Cempaka Harapan</span><span class="font-mono tabular-nums text-cyan-300">78%</span></div>
-                                    <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-cyan-400 rounded-full w-[78%]"></div></div>
-                                </div>
-                            </div>
-
-                            {{-- Hairline Audit Log Feed --}}
-                            <div class="divide-y divide-white/10 border-t border-white/10 text-xs">
-                                <template x-for="(item, idx) in audits.filter(a => auditFilter === 'all' || a.type === auditFilter)" :key="idx">
-                                    <div class="py-3 flex flex-wrap items-center justify-between gap-2">
-                                        <div>
-                                            <p class="font-semibold text-white" x-text="item.msg"></p>
-                                            <p class="text-[11px] text-slate-400" x-text="item.actor + ' · ' + item.time"></p>
-                                        </div>
-                                        <span class="font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-white/10 text-emerald-300" x-text="item.type"></span>
-                                    </div>
-                                </template>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
 
