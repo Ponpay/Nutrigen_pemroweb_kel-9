@@ -54,13 +54,13 @@
             <div class="relative w-full sm:flex-1">
                 <x-icon name="magnifying-glass" weight="bold" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none" />
                 <input type="text" name="q" value="{{ request('q') }}" placeholder="Ketik nama anak atau NIK balita…" aria-label="Cari balita berdasarkan nama atau NIK"
-                       class="w-full h-11 sm:h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 text-base sm:text-sm text-slate-800 placeholder:text-slate-400 shadow-2xs transition-all focus:outline-none">
+                       class="w-full h-11 sm:h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 text-base sm:text-sm text-slate-800 placeholder:text-slate-400 shadow-sm transition-all focus:outline-none">
             </div>
 
             <div class="relative hidden sm:block w-auto shrink-0">
                 <x-icon name="funnel" weight="bold" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none transition-colors {{ request('filter') ? 'text-teal-600' : 'text-slate-400' }}" />
                 <select name="filter" onchange="this.form.submit()" aria-label="Filter balita"
-                        class="w-[240px] h-11 sm:h-12 pl-10 pr-10 rounded-xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 text-sm font-semibold text-slate-700 appearance-none cursor-pointer shadow-2xs transition-all focus:outline-none">
+                        class="w-[240px] h-11 sm:h-12 pl-10 pr-10 rounded-xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 text-sm font-semibold text-slate-700 appearance-none cursor-pointer shadow-sm transition-all focus:outline-none">
                     <option value="">Semua Kategori ({{ $total }})</option>
                     @foreach($filters as $key => $f)
                         <option value="{{ $key }}" @if(request('filter') === $key) selected @endif>{{ $f['label'] }} ({{ $f['count'] }})</option>
@@ -73,13 +73,13 @@
         {{-- Quick Tap Filter Pills (Horizontal Scroll Smooth edge-to-edge di Mobile) --}}
         <div class="flex items-center gap-2 overflow-x-auto touch-pan-x [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-0.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
             <a href="{{ route('balita.index', ['q' => request('q')]) }}" 
-               class="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs font-semibold border transition-all shrink-0 {{ !request('filter') ? 'bg-teal-600 border-teal-600 text-white shadow-2xs' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' }}">
+               class="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs font-semibold border transition-all shrink-0 {{ !request('filter') ? 'bg-teal-600 border-teal-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' }}">
                 Semua ({{ $total }})
             </a>
             @foreach($filters as $key => $f)
                 @php $isActive = request('filter') === $key; @endphp
                 <a href="{{ route('balita.index', ['filter' => $key, 'q' => request('q')]) }}" 
-                   class="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs font-semibold border transition-all shrink-0 {{ $isActive ? 'bg-teal-600 border-teal-600 text-white shadow-2xs' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' }}">
+                   class="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 sm:px-3.5 rounded-full text-xs font-semibold border transition-all shrink-0 {{ $isActive ? 'bg-teal-600 border-teal-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' }}">
                     <span class="w-2 h-2 rounded-full {{ $isActive ? 'bg-white' : $f['dot'] }} shrink-0"></span>
                     <span>{{ $f['label'] }}</span>
                     <span class="text-[11px] px-1.5 py-0.2 rounded-full {{ $isActive ? 'bg-teal-700 text-teal-100' : 'bg-slate-100 text-slate-600' }}">{{ $f['count'] }}</span>
@@ -89,11 +89,11 @@
     </div>
 
     {{-- SUMMARY: RINGKASAN PROGRESS BULAN INI --}}
-    <section class="bg-white border border-slate-200 rounded-2xl shadow-2xs p-3.5 sm:p-5">
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-3.5 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
             <div class="flex items-center gap-3 sm:gap-4">
                 {{-- Progress Gauge Circle (Ukuran pasti 56px, anti-collapse) --}}
-                <div style="width: 56px; height: 56px; min-width: 56px; min-height: 56px;" class="relative shrink-0 rounded-full bg-teal-50 flex items-center justify-center border border-teal-100 shadow-2xs">
+                <div style="width: 56px; height: 56px; min-width: 56px; min-height: 56px;" class="relative shrink-0 rounded-full bg-teal-50 flex items-center justify-center border border-teal-100 shadow-sm">
                     <svg viewBox="0 0 36 36" style="width: 56px; height: 56px;" class="-rotate-90 transform">
                         <circle cx="18" cy="18" r="15.9" fill="none" stroke="#ccfbf1" stroke-width="3.2"></circle>
                         <circle cx="18" cy="18" r="15.9" fill="none" stroke="#0d9488" stroke-width="3.2" stroke-linecap="{{ $percentage > 0 ? 'round' : 'butt' }}"
@@ -116,7 +116,7 @@
             <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto pt-1 sm:pt-0">
                 @foreach($stats as $stat)
                     <a href="{{ $stat['url'] }}"
-                       class="group px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-teal-300 shadow-2xs hover:shadow-sm flex items-center gap-2.5 min-w-0 transition-all active:scale-[0.98]">
+                       class="group px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-teal-300 shadow-sm hover:shadow-sm flex items-center gap-2.5 min-w-0 transition-all active:scale-[0.98]">
                         <div class="w-8 h-8 rounded-lg {{ $stat['bg'] }} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                             <x-icon name="{{ $stat['icon'] }}" weight="fill" class="text-base {{ $stat['text'] }}" />
                         </div>
@@ -151,8 +151,8 @@
 
     @if(request('q') && $priorityBalitas->isEmpty() && $displayBalitas->isEmpty())
         {{-- EMPTY STATE (search) --}}
-        <div class="flex flex-col items-center justify-center text-center py-12 sm:py-20 px-4 sm:px-6 gap-3 bg-slate-50/50 border border-slate-200 rounded-2xl shadow-2xs border-dashed">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center mb-1">
+        <div class="flex flex-col items-center justify-center text-center py-12 sm:py-20 px-4 sm:px-6 gap-3 bg-slate-50/50 border border-slate-200 rounded-2xl shadow-sm border-dashed">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center mb-1">
                 <x-icon name="magnifying-glass" weight="bold" class="text-2xl text-slate-400" />
             </div>
             <div>
@@ -223,8 +223,8 @@
                             default => 'Tidak ada balita yang sesuai dengan filter atau pencarian saat ini.'
                         };
                     @endphp
-                    <div class="col-span-full flex flex-col items-center justify-center text-center py-12 sm:py-20 px-4 sm:px-6 gap-3 bg-slate-50/50 border border-slate-200 rounded-2xl shadow-2xs border-dashed">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center mb-1 text-teal-600">
+                    <div class="col-span-full flex flex-col items-center justify-center text-center py-12 sm:py-20 px-4 sm:px-6 gap-3 bg-slate-50/50 border border-slate-200 rounded-2xl shadow-sm border-dashed">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center mb-1 text-teal-600">
                             <x-icon name="check-circle" weight="fill" class="text-2xl sm:text-3xl" />
                         </div>
                         <div>
