@@ -3,23 +3,26 @@
     <x-auth-session-status class="mb-3 text-center" :status="session('status')" />
 
     <div class="text-center mb-5">
+        <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 mb-2.5 shadow-xs">
+            <img src="{{ asset('images/logo/logo-nutrigen.png') }}" alt="NutriGen" class="w-6 h-6 object-contain">
+        </div>
         <h1 class="text-[28px] font-extrabold text-slate-900 tracking-tight">
             Masuk
         </h1>
 
-        <!-- 3 Portal Role Badges (Clean Adaptation of Reference Icon Row) -->
-        <div class="flex items-center justify-center gap-2.5 my-3.5">
-            <span title="Portal Kader Posyandu" class="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-emerald-600 shadow-xs">
+        <!-- 3 Portal Role Badges (Clean Harmonious Icons) -->
+        <div class="flex items-center justify-center gap-2.5 my-3">
+            <span title="Portal Kader Posyandu" class="w-9 h-9 rounded-xl border border-emerald-100 bg-emerald-50/60 flex items-center justify-center text-emerald-600 shadow-xs">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                 </svg>
             </span>
-            <span title="Portal Ahli Gizi Puskesmas" class="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-teal-600 shadow-xs">
+            <span title="Portal Ahli Gizi Puskesmas" class="w-9 h-9 rounded-xl border border-teal-100 bg-teal-50/60 flex items-center justify-center text-teal-600 shadow-xs">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
                 </svg>
             </span>
-            <span title="Super Admin Dinkes" class="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-cyan-600 shadow-xs">
+            <span title="Super Admin Dinkes" class="w-9 h-9 rounded-xl border border-cyan-100 bg-cyan-50/60 flex items-center justify-center text-cyan-600 shadow-xs">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                 </svg>
