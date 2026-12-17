@@ -5,243 +5,360 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Login | NutriGen - Sistem Pemantauan Gizi & Stunting</title>
+    <title>Masuk | NutriGen — Pemantauan Gizi &amp; Stunting</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo/logo-nutrigen.png') }}">
 
-    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Vite Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
+        :root {
+            --ng-ink: #0f241e;
+            --ng-muted: #526862;
+            --ng-emerald: #059669;
+            --ng-emerald-hover: #047857;
+            --ng-canvas: #eef7f4;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-            background-color: #f0fdf9;
+            background-color: #ffffff;
+            color: var(--ng-ink);
+        }
+
+        .visual-stage {
+            background-color: #edf7f4;
             background-image:
-                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 52%),
-                radial-gradient(at 100% 100%, rgba(8, 145, 178, 0.14) 0px, transparent 50%),
-                radial-gradient(at 80% 10%, rgba(45, 212, 191, 0.10) 0px, transparent 42%);
-            min-height: 100vh;
-            overflow-x: hidden;
+                radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 75% 85%, rgba(251, 191, 36, 0.13) 0%, transparent 44%);
         }
 
-        .bg-grid-subtle {
-            background-image: radial-gradient(rgba(13, 148, 136, 0.12) 1px, transparent 1px);
-            background-size: 26px 26px;
+        .ruler-ticks {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                rgba(15, 36, 30, 0.13) 0px,
+                rgba(15, 36, 30, 0.13) 1px,
+                transparent 1px,
+                transparent 14px
+            );
         }
 
-        .brand-showcase {
-            background: linear-gradient(145deg, #10b981 0%, #0d9488 52%, #0891b2 100%);
-            position: relative;
-            overflow: hidden;
+        .modern-input {
+            background-color: #f8faf9;
+            border: 1px solid #dce5e2;
+            transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .showcase-dots {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.25px, transparent 1.25px);
-            background-size: 22px 22px;
+        .modern-input:hover {
+            border-color: #b9cbc5;
         }
 
-        @keyframes revealFrame {
-            0% { opacity: 0; transform: translateY(24px) scale(0.985); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        .modern-input:focus {
+            background-color: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
         }
 
-        @keyframes staggerUp {
-            0% { opacity: 0; transform: translateY(14px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes floatGentle {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        @keyframes spinOrbit {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes drawWave {
-            0% { stroke-dashoffset: 260; }
-            100% { stroke-dashoffset: 0; }
-        }
-
-        .animate-reveal {
-            opacity: 0;
-            animation: revealFrame 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .stagger-item {
             opacity: 0;
-            animation: staggerUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        .animate-float-gentle {
-            animation: floatGentle 6s ease-in-out infinite;
+        .curve-line {
+            transition: d 0.48s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.32s ease;
         }
 
-        .animate-orbit {
-            animation: spinOrbit 28s linear infinite;
+        .curve-node {
+            transition: cx 0.48s cubic-bezier(0.22, 1, 0.36, 1), cy 0.48s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.32s ease, fill 0.32s ease;
         }
 
-        .animate-wave-path {
-            stroke-dasharray: 260;
-            stroke-dashoffset: 260;
-            animation: drawWave 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-        }
-
-        .modern-input {
-            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-        }
-
-        .modern-input:hover {
-            border-color: #cbd5e1;
-        }
-
-        .modern-input:focus {
-            background: #ffffff;
-            border-color: #10b981;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+        .stage-tab[aria-selected="true"] {
+            background-color: #059669;
+            color: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 6px 18px -6px rgba(5, 150, 105, 0.45);
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .animate-reveal,
-            .stagger-item,
-            .animate-float-gentle,
-            .animate-orbit,
-            .animate-wave-path {
+            .stagger-item {
                 animation: none !important;
                 opacity: 1 !important;
                 transform: none !important;
-                stroke-dashoffset: 0 !important;
             }
         }
     </style>
 </head>
-<body class="antialiased text-slate-800 relative flex items-center justify-center min-h-screen lg:p-6">
+<body class="antialiased min-h-screen">
 
-    <!-- Subtle Ambient Mesh Grid -->
-    <div class="fixed inset-0 bg-grid-subtle pointer-events-none opacity-60"></div>
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
 
-    <!-- Floating Ambient Blobs (Soft Luminous) -->
-    <div class="fixed -top-32 -left-24 w-96 h-96 rounded-full bg-emerald-300/20 blur-3xl pointer-events-none"></div>
-    <div class="fixed -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
-
-    <!-- Main Architectural Card -->
-    <div class="w-full min-h-screen lg:min-h-[600px] lg:max-w-[1040px] bg-white lg:rounded-[2rem] lg:shadow-[0_32px_90px_-20px_rgba(13,148,136,0.22)] lg:border lg:border-white/90 flex flex-col lg:flex-row relative z-10 lg:overflow-hidden animate-reveal">
-
-        <!-- Left Brand & Kinetic Telemetry Panel -->
-        <div class="brand-showcase lg:w-[47%] text-white flex flex-col justify-between p-7 sm:p-10 lg:p-11 min-h-[260px] lg:min-h-0">
-            <div class="absolute inset-0 showcase-dots opacity-45 pointer-events-none"></div>
-            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-cyan-300/20 blur-2xl pointer-events-none"></div>
-
-            <!-- Top Row: Brand Logo Badge + Back Home -->
-            <div class="relative z-10 flex items-center justify-between gap-3">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group">
-                    <span class="w-11 h-11 rounded-xl bg-white shadow-lg shadow-teal-900/15 flex items-center justify-center p-2 transition-transform duration-300 group-hover:scale-105">
-                        <img src="{{ asset('images/logo/logo-nutrigen.png') }}" alt="Logo NutriGen" class="w-full h-full object-contain">
-                    </span>
-                    <div>
-                        <span class="block text-xl font-extrabold tracking-tight text-white leading-none">NutriGen</span>
-                        <span class="block text-[11px] font-medium text-emerald-50/85 mt-1">Platform Gizi &amp; Stunting</span>
-                    </div>
+        <!-- Left Pane: Crisp White Authentication Workspace -->
+        <div class="lg:col-span-5 xl:col-span-5 bg-white flex flex-col justify-between px-6 py-7 sm:px-12 lg:px-14 xl:px-16">
+            <!-- Top Navigation Bar -->
+            <div class="flex items-center justify-between gap-4">
+                <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 group">
+                    <img src="{{ asset('images/logo/logo-nutrigen.png') }}" alt="NutriGen" class="w-8 h-8 object-contain transition-transform duration-200 group-hover:scale-105">
+                    <span class="text-lg font-extrabold tracking-tight text-[#0f241e]">NutriGen</span>
                 </a>
 
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-xs font-semibold text-white transition-all">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#526862] hover:text-[#059669] transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
-                    Beranda
+                    Kembali
                 </a>
             </div>
 
-            <!-- Centerpiece Creative Visual (Desktop) -->
-            <div class="relative z-10 my-8 hidden lg:block">
-                <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-5 shadow-xl shadow-teal-950/10 animate-float-gentle">
-                    <div class="flex items-center justify-between gap-4 mb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="relative w-12 h-12 flex items-center justify-center">
-                                <svg class="w-12 h-12 animate-orbit text-white/35" viewBox="0 0 48 48" fill="none">
-                                    <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
-                                </svg>
-                                <div class="absolute inset-1.5 rounded-full bg-white text-teal-700 flex items-center justify-center font-extrabold text-xs tabular-nums shadow-sm">
-                                    WHO
-                                </div>
-                            </div>
-                            <div>
-                                <p class="text-[11px] uppercase tracking-wider font-semibold text-emerald-50/80">Kalibrasi Z-Score Otomatis</p>
-                                <p class="text-base font-bold text-white leading-tight">Standar Antropometri 2006</p>
-                            </div>
-                        </div>
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-semibold text-white">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-pulse"></span>
-                            Aktif
-                        </span>
-                    </div>
-
-                    <!-- Animated Growth Curve SVG -->
-                    <div class="rounded-xl bg-white/10 border border-white/15 px-3.5 py-3">
-                        <svg viewBox="0 0 260 66" class="w-full h-14 overflow-visible" fill="none">
-                            <defs>
-                                <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
-                                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                            <line x1="0" y1="54" x2="260" y2="54" stroke="rgba(255,255,255,0.18)" stroke-dasharray="3 3"/>
-                            <line x1="0" y1="28" x2="260" y2="28" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3"/>
-                            <path d="M6 50 C 48 48, 72 37, 114 33 C 154 29, 182 18, 254 10 L 254 62 L 6 62 Z" fill="url(#curveFill)"/>
-                            <path d="M6 50 C 48 48, 72 37, 114 33 C 154 29, 182 18, 254 10" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" class="animate-wave-path"/>
-                            <circle cx="114" cy="33" r="4" fill="#ffffff" fill-opacity="0.35"/>
-                            <circle cx="114" cy="33" r="2.2" fill="#ffffff"/>
-                            <circle cx="254" cy="10" r="5" fill="#ffffff" fill-opacity="0.35"/>
-                            <circle cx="254" cy="10" r="2.5" fill="#ffffff"/>
-                        </svg>
-                        <div class="mt-2 flex items-center justify-between text-[11px] text-emerald-50/90 font-medium tabular-nums">
-                            <span>BB/U &amp; TB/U Real-time</span>
-                            <span>4 Portal Terkoneksi</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6">
-                    <h2 class="text-2xl font-extrabold tracking-tight text-white leading-snug">
-                        Satu portal aman untuk seluruh alur Posyandu.
-                    </h2>
-                    <p class="mt-2 text-sm text-emerald-50/90 leading-relaxed">
-                        Masuk menggunakan akun Anda; sistem otomatis mengarahkan ke workspace Kader, Puskesmas, atau Dinkes.
-                    </p>
-                </div>
+            <!-- Centered Form Slot -->
+            <div class="w-full max-w-[390px] mx-auto my-10 lg:my-auto py-4">
+                {{ $slot }}
             </div>
 
-            <!-- Mobile Short Tagline -->
-            <div class="relative z-10 mt-5 mb-4 lg:hidden">
-                <h2 class="text-xl font-extrabold tracking-tight text-white">Satu Portal Terintegrasi</h2>
-                <p class="text-xs text-emerald-50/90 mt-1">Pemantauan gizi balita &amp; validasi Z-Score WHO real-time.</p>
-            </div>
-
-            <!-- Bottom Role Ecosystem Strip -->
-            <div class="relative z-10 flex flex-wrap items-center gap-2 pt-2 lg:pt-4 lg:border-t lg:border-white/20">
-                <span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-[11px] font-semibold text-white">Kader Posyandu</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-[11px] font-semibold text-white">Ahli Gizi Puskesmas</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-[11px] font-semibold text-white">Super Admin</span>
+            <!-- Subtle Grounded Footer -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#526862]">
+                <span>Sistem Pemantauan Gizi Balita</span>
+                <span class="font-semibold text-[#0f241e]">v2.0</span>
             </div>
         </div>
 
-        <!-- Right Form Container -->
-        <div class="lg:w-[53%] flex-1 flex flex-col justify-center px-6 py-9 sm:px-12 lg:px-14 lg:py-12 bg-white relative z-10 rounded-t-[2rem] lg:rounded-none -mt-6 lg:mt-0 shadow-[0_-16px_40px_rgba(15,118,110,0.10)] lg:shadow-none">
-            <div class="w-full max-w-[390px] mx-auto">
-                {{ $slot }}
+        <!-- Right Pane: Creative Visual Showcase (Posyandu Stadiometer & WHO Growth Canvas) -->
+        <div class="hidden lg:flex lg:col-span-7 xl:col-span-7 visual-stage relative overflow-hidden flex-col justify-between p-10 xl:p-14 border-l border-[#dceae5]">
+
+            <!-- Posyandu Stadiometer Measurement Scale (Right Edge Craft Detail) -->
+            <div class="absolute right-0 top-12 bottom-12 w-7 ruler-ticks pointer-events-none opacity-80 flex flex-col justify-between items-end pr-2 text-[10px] font-semibold text-[#526862]/65 tabular-nums">
+                <span>110</span>
+                <span>95</span>
+                <span>80</span>
+                <span>65</span>
+                <span>50</span>
+            </div>
+
+            <!-- Soft Geometric Background Shapes (Luminous Pastel Harmony) -->
+            <div class="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-emerald-200/35 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-10 w-80 h-80 rounded-full bg-sky-200/35 blur-3xl pointer-events-none"></div>
+
+            <!-- Top Editorial Statement -->
+            <div class="relative z-10 max-w-xl">
+                <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#059669] mb-3">
+                    Integrasi Posyandu &amp; Puskesmas
+                </p>
+                <h2 class="text-3xl xl:text-[36px] font-extrabold text-[#0f241e] tracking-tight leading-[1.16]">
+                    Membaca tumbuh kembang anak dengan presisi klinis.
+                </h2>
+                <p class="mt-3 text-[15px] text-[#48605a] leading-relaxed max-w-lg">
+                    Data penimbangan kader dihitung otomatis ke standar WHO 2006 dan langsung siap diverifikasi tenaga gizi Puskesmas.
+                </p>
+            </div>
+
+            <!-- Centerpiece Interactive Visual: Custom Growth Curve Canvas -->
+            <div class="relative z-10 my-6 bg-white/85 backdrop-blur-sm border border-[#d6e7e1] rounded-2xl p-6 xl:p-7 shadow-[0_24px_54px_-24px_rgba(15,36,30,0.14)] max-w-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span id="stageMetricLabel" class="text-[11px] font-bold uppercase tracking-wider text-[#526862]">Kurva Panjang / Tinggi Badan (TB/U)</span>
+                        <div class="flex items-baseline gap-2.5 mt-1">
+                            <span id="stageMetricValue" class="text-2xl font-extrabold text-[#0f241e] tabular-nums">+0.42 SD</span>
+                            <span id="stageMetricBadge" class="text-xs font-semibold text-[#059669] bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-md">Gizi &amp; Tumbuh Normal</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Role Switcher -->
+                    <div class="inline-flex items-center gap-1.5 bg-[#f2f7f5] p-1 rounded-xl border border-[#dce8e3]" role="tablist" aria-label="Pratinjau Alur NutriGen">
+                        <button type="button" onclick="setStageView('kader')" id="tab-kader" aria-selected="true" class="stage-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[#526862] hover:text-[#0f241e] transition-all">
+                            Kader
+                        </button>
+                        <button type="button" onclick="setStageView('puskesmas')" id="tab-puskesmas" aria-selected="false" class="stage-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[#526862] hover:text-[#0f241e] transition-all">
+                            Puskesmas
+                        </button>
+                        <button type="button" onclick="setStageView('ibu')" id="tab-ibu" aria-selected="false" class="stage-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[#526862] hover:text-[#0f241e] transition-all">
+                            Orang Tua
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Botanical-Inspired WHO Percentile Band SVG -->
+                <div class="relative">
+                    <svg viewBox="0 0 540 185" class="w-full h-44 overflow-visible" fill="none">
+                        <defs>
+                            <linearGradient id="healthyBand" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+                                <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.03"/>
+                            </linearGradient>
+                            <linearGradient id="amberBand" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.10"/>
+                                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.01"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Grid Reference Lines -->
+                        <line x1="36" y1="24" x2="528" y2="24" stroke="#e4eeea" stroke-width="1"/>
+                        <line x1="36" y1="68" x2="528" y2="68" stroke="#e4eeea" stroke-width="1"/>
+                        <line x1="36" y1="112" x2="528" y2="112" stroke="#e4eeea" stroke-width="1"/>
+                        <line x1="36" y1="156" x2="528" y2="156" stroke="#dce7e3" stroke-width="1"/>
+
+                        <!-- Y Axis Labels -->
+                        <text x="0" y="28" fill="#6b817a" font-size="10" font-weight="600">+2 SD</text>
+                        <text x="4" y="72" fill="#059669" font-size="10" font-weight="700">0 SD</text>
+                        <text x="2" y="116" fill="#d97706" font-size="10" font-weight="600">-2 SD</text>
+                        <text x="2" y="159" fill="#94a3b8" font-size="10" font-weight="500">-3 SD</text>
+
+                        <!-- Normal Zone Band -->
+                        <path d="M 36 128 C 165 112, 315 80, 528 36 L 528 104 C 315 124, 165 142, 36 150 Z" fill="url(#healthyBand)"/>
+
+                        <!-- Warning Zone Band -->
+                        <path d="M 36 150 C 165 142, 315 124, 528 104 L 528 156 L 36 156 Z" fill="url(#amberBand)"/>
+
+                        <!-- Reference Median Curve -->
+                        <path d="M 36 138 C 165 126, 315 98, 528 62" stroke="#94c5b5" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                        <!-- Active Child Measurement Trajectory -->
+                        <path id="activeCurvePath" class="curve-line" d="M 36 136 C 160 120, 310 86, 520 50" stroke="#059669" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Data Milestone Nodes -->
+                        <g id="nodeGroup">
+                            <circle id="node1" class="curve-node" cx="36" cy="136" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+                            <circle id="node2" class="curve-node" cx="200" cy="108" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+                            <circle id="node3" class="curve-node" cx="365" cy="74" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+                            <circle id="node4Glow" class="curve-node" cx="520" cy="50" r="10" fill="#059669" fill-opacity="0.16"/>
+                            <circle id="node4" class="curve-node" cx="520" cy="50" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- X Axis Age Milestones -->
+                        <text x="36" y="176" fill="#6b817a" font-size="10" font-weight="600" text-anchor="middle">0 bln</text>
+                        <text x="200" y="176" fill="#6b817a" font-size="10" font-weight="600" text-anchor="middle">6 bln</text>
+                        <text x="365" y="176" fill="#6b817a" font-size="10" font-weight="600" text-anchor="middle">12 bln</text>
+                        <text x="518" y="176" fill="#0f241e" font-size="10" font-weight="700" text-anchor="middle">24 bln</text>
+                    </svg>
+                </div>
+
+                <!-- Dynamic Role Insight Footer Inside Stage -->
+                <div class="mt-4 pt-4 border-t border-[#e5efeb] flex items-center justify-between gap-4">
+                    <p id="stageDescription" class="text-xs text-[#48605a] leading-relaxed">
+                        <strong class="text-[#0f241e]">Alur Kader:</strong> Input tinggi &amp; berat balita saat Posyandu, Z-Score dihitung instan tanpa rumus manual.
+                    </p>
+                    <span id="stageActionTag" class="shrink-0 text-[11px] font-bold text-[#0284c7] bg-sky-50 border border-sky-200/70 px-2.5 py-1 rounded-md">
+                        LMS WHO 2006
+                    </span>
+                </div>
+            </div>
+
+            <!-- Bottom Balanced Highlights -->
+            <div class="relative z-10 grid grid-cols-3 gap-6 max-w-2xl pt-2">
+                <div>
+                    <div class="text-sm font-bold text-[#0f241e]">Otomatisasi Z-Score</div>
+                    <p class="text-xs text-[#526862] mt-0.5">BB/U, TB/U, dan BB/TB akurat.</p>
+                </div>
+                <div>
+                    <div class="text-sm font-bold text-[#0f241e]">Validasi Berjenjang</div>
+                    <p class="text-xs text-[#526862] mt-0.5">Verifikasi cepat oleh ahli gizi.</p>
+                </div>
+                <div>
+                    <div class="text-sm font-bold text-[#0f241e]">Buku KIA Digital</div>
+                    <p class="text-xs text-[#526862] mt-0.5">Tautan aman langsung ke orang tua.</p>
+                </div>
             </div>
         </div>
 
     </div>
 
+    <script>
+        const stageViews = {
+            kader: {
+                label: 'Kurva Panjang / Tinggi Badan (TB/U)',
+                value: '+0.42 SD',
+                badge: 'Gizi & Tumbuh Normal',
+                badgeClass: 'text-xs font-semibold text-[#059669] bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-md',
+                path: 'M 36 136 C 160 120, 310 86, 520 50',
+                stroke: '#059669',
+                nodes: [[36, 136], [200, 108], [365, 74], [520, 50]],
+                desc: '<strong class="text-[#0f241e]">Alur Kader:</strong> Input tinggi &amp; berat balita saat Posyandu, Z-Score dihitung instan tanpa rumus manual.',
+                tag: 'LMS WHO 2006',
+                tagClass: 'shrink-0 text-[11px] font-bold text-[#0284c7] bg-sky-50 border border-sky-200/70 px-2.5 py-1 rounded-md'
+            },
+            puskesmas: {
+                label: 'Deteksi Risiko & Intervensi Klinis',
+                value: '-2.18 SD',
+                badge: 'Perlu Rujukan PMT',
+                badgeClass: 'text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md',
+                path: 'M 36 134 C 155 130, 315 128, 520 112',
+                stroke: '#d97706',
+                nodes: [[36, 134], [200, 130], [365, 124], [520, 112]],
+                desc: '<strong class="text-[#0f241e]">Alur Puskesmas:</strong> Ahli gizi meninjau flag risiko stunting, memvalidasi sesi, dan menyusun tindak lanjut.',
+                tag: 'Validasi Klinis',
+                tagClass: 'shrink-0 text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200/80 px-2.5 py-1 rounded-md'
+            },
+            ibu: {
+                label: 'Ringkasan Buku KIA Digital Orang Tua',
+                value: '10.8 kg',
+                badge: 'Grafik Naik Ideal',
+                badgeClass: 'text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200/80 px-2 py-0.5 rounded-md',
+                path: 'M 36 140 C 165 122, 320 92, 520 58',
+                stroke: '#0284c7',
+                nodes: [[36, 140], [200, 114], [365, 82], [520, 58]],
+                desc: '<strong class="text-[#0f241e]">Akses Orang Tua:</strong> Pantau status gizi anak serta saran menu harian lewat tautan WhatsApp pribadi.',
+                tag: 'Signed URL',
+                tagClass: 'shrink-0 text-[11px] font-bold text-[#059669] bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 rounded-md'
+            }
+        };
+
+        function setStageView(key) {
+            const view = stageViews[key];
+            if (!view) return;
+
+            ['kader', 'puskesmas', 'ibu'].forEach((k) => {
+                const btn = document.getElementById('tab-' + k);
+                if (btn) btn.setAttribute('aria-selected', k === key ? 'true' : 'false');
+            });
+
+            document.getElementById('stageMetricLabel').textContent = view.label;
+            document.getElementById('stageMetricValue').textContent = view.value;
+
+            const badgeEl = document.getElementById('stageMetricBadge');
+            badgeEl.textContent = view.badge;
+            badgeEl.className = view.badgeClass;
+
+            const pathEl = document.getElementById('activeCurvePath');
+            pathEl.setAttribute('d', view.path);
+            pathEl.setAttribute('stroke', view.stroke);
+
+            const nIds = ['node1', 'node2', 'node3', 'node4'];
+            view.nodes.forEach((pt, idx) => {
+                const el = document.getElementById(nIds[idx]);
+                if (!el) return;
+                el.setAttribute('cx', pt[0]);
+                el.setAttribute('cy', pt[1]);
+                if (idx < 3) {
+                    el.setAttribute('stroke', view.stroke);
+                } else {
+                    el.setAttribute('fill', view.stroke);
+                    const glow = document.getElementById('node4Glow');
+                    if (glow) {
+                        glow.setAttribute('cx', pt[0]);
+                        glow.setAttribute('cy', pt[1]);
+                        glow.setAttribute('fill', view.stroke);
+                    }
+                }
+            });
+
+            document.getElementById('stageDescription').innerHTML = view.desc;
+            const tagEl = document.getElementById('stageActionTag');
+            tagEl.textContent = view.tag;
+            tagEl.className = view.tagClass;
+        }
+    </script>
 </body>
 </html>
