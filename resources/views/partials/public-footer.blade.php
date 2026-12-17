@@ -17,7 +17,7 @@
                 </p>
                 <div class="flex flex-wrap gap-2">
                     <span class="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg> Built in Indonesia</span>
-                    <span class="px-3 py-1.5 bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Digdaya 2026</span>
+                    <span class="px-3 py-1.5 bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> UAS Pemrograman Web</span>
                     <span class="px-3 py-1.5 bg-white border border-slate-200 text-slate-500 text-xs font-bold rounded-lg shadow-sm">v1.0 MVP</span>
                 </div>
             </div>
@@ -65,8 +65,8 @@
 
         <div class="pt-8 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="text-slate-400 text-sm font-medium text-center md:text-left">
-                &copy; 2026 <span class="text-emerald-600 font-bold">NutriGen 19JLP Team</span><br class="md:hidden"> 
-                <span class="hidden md:inline"> &bull; </span>Hackathon Digdaya 2026
+                &copy; 2026 <span class="text-emerald-600 font-bold">Kelompok NutriGen</span><br class="md:hidden"> 
+                <span class="hidden md:inline"> &bull; </span>Project Akhir Praktikum Laravel (Pemrograman Web)
             </div>
             <div class="flex items-center gap-4">
                 <a href="#" class="w-10 h-10 rounded-full bg-white hover:bg-emerald-50 hover:-translate-y-1 text-slate-400 hover:text-emerald-600 flex items-center justify-center transition-all duration-300 border border-slate-200 shadow-sm">

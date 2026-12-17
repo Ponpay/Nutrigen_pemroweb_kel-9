@@ -283,30 +283,224 @@
     </section>
 
     {{-- =============================================
-         SECTION 5: VIDEO DEMO
+         SECTION 5: INTERACTIVE SHOWCASE DEMO
     ============================================== --}}
     <section id="video-demo" class="py-24 bg-white relative">
         <div class="max-w-5xl mx-auto px-6 lg:px-8">
             <div class="text-center mb-12" x-data="{shown:false}" x-intersect="shown=true">
                 <div x-show="shown" x-transition:enter="transition duration-600" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
-                     class="text-sm font-bold uppercase tracking-[0.15em] text-emerald-600 mb-3">Live Demo</div>
+                     class="text-sm font-bold uppercase tracking-[0.15em] text-emerald-600 mb-3">Interactive Preview</div>
                 <h2 x-show="shown" x-transition:enter="transition duration-700 delay-100" x-transition:enter-start="opacity-0 translate-y-6" x-transition:enter-end="opacity-100 translate-y-0"
-                    class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">Antarmuka Modern & Cepat</h2>
+                    class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight mb-3">Simulasi Alur &amp; 4 Portal NutriGen</h2>
+                <p class="text-slate-500 text-sm sm:text-base font-medium max-w-2xl mx-auto">
+                    Klik setiap peran di bawah untuk meninjau alur kerja MVC, operasi CRUD, dan integrasi data antar portal.
+                </p>
             </div>
 
-            <div class="relative rounded-2xl overflow-hidden shadow-[0_25px_50px_-12px_rgba(16,185,129,0.15)] border border-emerald-100/60 bg-white" x-data="{shown:false}" x-intersect="shown=true">
-                <div x-show="shown" x-transition:enter="transition duration-900 delay-200" x-transition:enter-start="opacity-0 scale-95 translate-y-4" x-transition:enter-end="opacity-100 scale-100 translate-y-0">
-                    <div class="bg-slate-50/80 backdrop-blur px-4 py-3 flex items-center gap-2 border-b border-slate-100">
-                        <div class="w-3 h-3 rounded-full bg-rose-400"></div>
-                        <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                        <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
-                        <div class="ml-4 flex-1 bg-white rounded-md px-3 py-1.5 text-[11px] text-slate-400 font-medium shadow-sm border border-slate-100 flex items-center gap-2">
-                            <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                            nutrigen.up.railway.app
+            <div class="relative rounded-2xl overflow-hidden shadow-[0_25px_50px_-12px_rgba(16,185,129,0.15)] border border-emerald-100/80 bg-white"
+                 x-data="{ tab: 'kader', shown: false }" x-intersect="shown=true">
+                <div x-show="shown" x-transition:enter="transition duration-700 delay-150" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                    {{-- Browser Top Bar --}}
+                    <div class="bg-slate-50/90 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-rose-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
                         </div>
+                        <div class="flex-1 min-w-[200px] bg-white rounded-md px-3 py-1.5 text-[11px] text-slate-500 font-medium shadow-sm border border-slate-100 flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            <span x-text="'127.0.0.1:8000/' + (tab === 'kader' ? 'kader/dashboard' : tab === 'puskesmas' ? 'puskesmas/validasi' : tab === 'ibu' ? 'portal-ibu/dashboard' : 'super-admin/dashboard')"></span>
+                        </div>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Laravel 10 MVC
+                        </span>
                     </div>
-                    <div class="aspect-video bg-slate-50">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/99Radiqy15c?rel=0" title="Demo NutriGen" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+                    {{-- Portal Switcher Tabs --}}
+                    <div class="px-4 sm:px-6 pt-5 pb-3 bg-slate-50/40 border-b border-slate-100 flex flex-wrap gap-2">
+                        <button type="button" @click="tab = 'kader'"
+                                :class="tab === 'kader' ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-500/25' : 'bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200'"
+                                class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200">
+                            1. Portal Kader
+                        </button>
+                        <button type="button" @click="tab = 'puskesmas'"
+                                :class="tab === 'puskesmas' ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/25' : 'bg-white text-slate-600 hover:bg-teal-50 hover:text-teal-700 border border-slate-200'"
+                                class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200">
+                            2. Portal Puskesmas
+                        </button>
+                        <button type="button" @click="tab = 'ibu'"
+                                :class="tab === 'ibu' ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-500/25' : 'bg-white text-slate-600 hover:bg-cyan-50 hover:text-cyan-700 border border-slate-200'"
+                                class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200">
+                            3. Portal Ibu (E-KIA)
+                        </button>
+                        <button type="button" @click="tab = 'admin'"
+                                :class="tab === 'admin' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'"
+                                class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200">
+                            4. Super Admin
+                        </button>
+                    </div>
+
+                    {{-- Tab Contents --}}
+                    <div class="p-6 sm:p-8 bg-gradient-to-br from-white via-slate-50/40 to-emerald-50/20">
+
+                        {{-- TAB 1: KADER --}}
+                        <div x-show="tab === 'kader'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-6 space-y-4">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">Operasi CRUD &amp; Antropometri</span>
+                                <h3 class="text-2xl font-extrabold text-slate-800">Input Penimbangan &amp; Kalkulasi Z-Score WHO</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Kader mengelola data balita, mencatat berat badan, tinggi badan, dan lingkar kepala, lalu mengirim sesi penimbangan ke Puskesmas.
+                                </p>
+                                <ul class="space-y-2.5 text-sm text-slate-600">
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">&#10003;</span> CRUD Data Balita, Pengukuran, &amp; Jadwal Posyandu</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">&#10003;</span> Perhitungan otomatis BB/U, TB/U, BB/TB (LMS WHO 2006)</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">&#10003;</span> Ekspor laporan resmi PDF &amp; Excel</li>
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <div>
+                                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Posyandu Bunga Tanjung VII</p>
+                                        <p class="text-sm font-extrabold text-slate-800">Ringkasan Penimbangan Bulan Ini</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">Aktif</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3 text-center">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-xl font-black text-slate-800">80</p>
+                                        <p class="text-[11px] text-slate-500 font-semibold">Total Balita</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                                        <p class="text-xl font-black text-emerald-700">68</p>
+                                        <p class="text-[11px] text-emerald-600 font-semibold">Gizi Normal</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                                        <p class="text-xl font-black text-amber-700">12</p>
+                                        <p class="text-[11px] text-amber-600 font-semibold">Perlu Pantau</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-2">
+                                    <span class="text-xs text-slate-500 font-medium">Akun demo: <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-700">kader@nutrigen.com</code></span>
+                                    <a href="{{ route('login') }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700">Masuk Portal &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- TAB 2: PUSKESMAS --}}
+                        <div x-show="tab === 'puskesmas'" style="display: none;" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-6 space-y-4">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-[11px] font-bold border border-teal-200">Validasi Klinis Berjenjang</span>
+                                <h3 class="text-2xl font-extrabold text-slate-800">Verifikasi Data Gizi &amp; Kelola Posyandu</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Petugas Puskesmas meninjau antrean pengukuran dari seluruh Posyandu binaan, menyetujui atau menolak hasil dengan catatan klinis.
+                                </p>
+                                <ul class="space-y-2.5 text-sm text-slate-600">
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-xs font-bold">&#10003;</span> Approve / Reject pengukuran beserta riwayat validator</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-xs font-bold">&#10003;</span> CRUD Posyandu &amp; Akun Kader per wilayah kerja</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-xs font-bold">&#10003;</span> Cetak laporan wilayah (PDF / Excel / CSV)</li>
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <p class="text-sm font-extrabold text-slate-800">Antrean Validasi Pengukuran</p>
+                                    <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-[11px] font-bold">Siap Review</span>
+                                </div>
+                                <div class="space-y-2.5 text-xs">
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <div>
+                                            <p class="font-bold text-slate-800">Sesi Penimbangan Posyandu</p>
+                                            <p class="text-slate-500">Z-Score BB/U, TB/U, BB/TB terhitung otomatis</p>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 font-bold">Approved</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <div>
+                                            <p class="font-bold text-slate-800">Notifikasi WhatsApp Ibu</p>
+                                            <p class="text-slate-500">Otomatis mencatat log pengiriman di tabel notification_logs</p>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-md bg-cyan-100 text-cyan-700 font-bold">Tercatat</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-2">
+                                    <span class="text-xs text-slate-500 font-medium">Akun demo: <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-700">puskesmas@nutrigen.com</code></span>
+                                    <a href="{{ route('login') }}" class="text-xs font-bold text-teal-600 hover:text-teal-700">Masuk Portal &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- TAB 3: PORTAL IBU --}}
+                        <div x-show="tab === 'ibu'" style="display: none;" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-6 space-y-4">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 text-[11px] font-bold border border-cyan-200">Signed URL Anti-IDOR</span>
+                                <h3 class="text-2xl font-extrabold text-slate-800">Buku KIA Digital untuk Orang Tua</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Ibu memantau status gizi, kurva pertumbuhan WHO, dan riwayat pengukuran anak melalui tautan bertanda tangan digital yang aman.
+                                </p>
+                                <ul class="space-y-2.5 text-sm text-slate-600">
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-bold">&#10003;</span> Pilih Anak &amp; Profil Posyandu terhubung</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-bold">&#10003;</span> Grafik pertumbuhan WHO &amp; rekomendasi PMT</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-bold">&#10003;</span> Proteksi middleware <code class="text-xs bg-slate-100 px-1 rounded">signed</code> mencegah akses keluarga lain</li>
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <p class="text-sm font-extrabold text-slate-800">Rapor Gizi Anak (E-KIA)</p>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">Gizi Baik</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3 text-xs">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-slate-400 font-bold uppercase text-[10px]">Indeks BB/U</p>
+                                        <p class="text-base font-black text-slate-800 mt-1">Normal</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-slate-400 font-bold uppercase text-[10px]">Indeks TB/U</p>
+                                        <p class="text-base font-black text-slate-800 mt-1">Sesuai Usia</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-2">
+                                    <span class="text-xs text-slate-500 font-medium">Akun demo: <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-700">ibu1@nutrigen.com</code></span>
+                                    <a href="{{ route('login') }}" class="text-xs font-bold text-cyan-600 hover:text-cyan-700">Masuk Portal &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- TAB 4: SUPER ADMIN --}}
+                        <div x-show="tab === 'admin'" style="display: none;" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-6 space-y-4">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold border border-slate-200">Kontrol Sistem &amp; Audit Log</span>
+                                <h3 class="text-2xl font-extrabold text-slate-800">Dashboard Nasional &amp; Master Faskes</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Super Admin memantau agregasi prevalensi stunting lintas Puskesmas, mengelola master data fasilitas, dan mengaudit aktivitas sistem.
+                                </p>
+                                <ul class="space-y-2.5 text-sm text-slate-600">
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">&#10003;</span> CRUD Master Data Puskesmas &amp; Kader</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">&#10003;</span> Audit Log aktivitas (create, update, delete, login)</li>
+                                    <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">&#10003;</span> Pengaturan sistem dinamis (<code class="text-xs bg-slate-100 px-1 rounded">settings</code>)</li>
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <p class="text-sm font-extrabold text-slate-800">Pemantauan Lintas Wilayah</p>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">Super Admin</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3 text-xs">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-slate-400 font-bold uppercase text-[10px]">Tabel Relasional</p>
+                                        <p class="text-base font-black text-slate-800 mt-1">12 Tabel MySQL</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <p class="text-slate-400 font-bold uppercase text-[10px]">Keamanan Data</p>
+                                        <p class="text-base font-black text-slate-800 mt-1">RBAC + Enkripsi PII</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-2">
+                                    <span class="text-xs text-slate-500 font-medium">Akun demo: <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-700">kemenkes@nutrigen.go.id</code></span>
+                                    <a href="{{ route('login') }}" class="text-xs font-bold text-slate-800 hover:text-emerald-600">Masuk Portal &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -376,21 +570,15 @@
                 <div class="absolute bottom-0 left-0 w-64 h-64 bg-teal-50 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none transition-transform duration-700 group-hover:scale-110"></div>
 
                 <div class="relative z-10">
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight mb-6">Built by <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Student Innovators</span></h2>
-                    <p class="text-slate-600 leading-relaxed font-medium mb-10 max-w-2xl mx-auto">
-                        NutriGen dikembangkan oleh mahasiswa lintas universitas yang berkolaborasi dalam Hackathon Digdaya 2026 untuk menghadirkan solusi digital penanganan stunting berbasis Posyandu.
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight mb-6">Built by <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Kelompok 5 Mahasiswa</span></h2>
+                    <p class="text-slate-600 leading-relaxed font-medium mb-8 max-w-2xl mx-auto">
+                        NutriGen dikembangkan oleh kelompok berisi 5 mahasiswa UIN Ar-Raniry Banda Aceh dalam Project Akhir Praktikum Laravel (UAS Pemrograman Web) untuk menghadirkan solusi digital pemantauan gizi balita dan penanganan stunting berbasis Posyandu.
                     </p>
                     
                     <div class="flex flex-wrap justify-center gap-3 mb-10">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 text-xs font-bold border border-slate-200 shadow-sm"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Universitas Syiah Kuala</span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 text-xs font-bold border border-slate-200 shadow-sm"><span class="w-2 h-2 rounded-full bg-blue-500"></span> UIN Ar-Raniry Banda Aceh</span>
-                    </div>
-
-                    <div class="flex justify-center -space-x-4 mb-10">
-                        <div class="w-16 h-16 rounded-full border-[3px] border-white bg-slate-200 flex items-center justify-center overflow-hidden shadow-md z-40 relative hover:-translate-y-1 hover:scale-110 transition-transform duration-300"><img src="{{ asset('images/team/member-1.png') }}" alt="Team 1" class="w-full h-full object-cover"></div>
-                        <div class="w-16 h-16 rounded-full border-[3px] border-white bg-slate-200 flex items-center justify-center overflow-hidden shadow-md z-30 relative hover:-translate-y-1 hover:scale-110 transition-transform duration-300"><img src="{{ asset('images/team/member-2.jpeg') }}" alt="Team 2" class="w-full h-full object-cover"></div>
-                        <div class="w-16 h-16 rounded-full border-[3px] border-white bg-slate-200 flex items-center justify-center overflow-hidden shadow-md z-20 relative hover:-translate-y-1 hover:scale-110 transition-transform duration-300"><img src="{{ asset('images/team/member-3.jpeg') }}" alt="Team 3" class="w-full h-full object-cover"></div>
-                        <div class="w-16 h-16 rounded-full border-[3px] border-white bg-slate-200 flex items-center justify-center overflow-hidden shadow-md z-10 relative hover:-translate-y-1 hover:scale-110 transition-transform duration-300"><img src="{{ asset('images/team/member-4.jpeg') }}" alt="Team 4" class="w-full h-full object-cover"></div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 text-slate-700 text-xs font-bold border border-slate-200 shadow-sm"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> UIN Ar-Raniry Banda Aceh</span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 text-slate-700 text-xs font-bold border border-slate-200 shadow-sm"><span class="w-2 h-2 rounded-full bg-teal-500"></span> Prodi Teknologi Informasi</span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 shadow-sm"><span class="w-2 h-2 rounded-full bg-cyan-500"></span> 5 Anggota Kelompok</span>
                     </div>
 
                     <a href="{{ route('team') }}" class="bg-gradient-to-r from-slate-800 to-slate-900 hover:from-slate-900 hover:to-black text-white font-bold py-3.5 px-8 rounded-full transition-all duration-300 inline-flex items-center gap-2 text-sm shadow-[0_8px_20px_rgba(15,23,42,0.2)] hover:shadow-[0_8px_25px_rgba(16,185,129,0.25)] hover:-translate-y-0.5">

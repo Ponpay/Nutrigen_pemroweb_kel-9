@@ -32,7 +32,7 @@
             <div class="w-full lg:w-1/2 max-w-2xl lg:pr-12">
                 <div class="inline-flex items-center gap-2 px-5 py-2 bg-white/80 backdrop-blur-md border border-slate-200/60 rounded-full text-slate-700 text-sm font-bold shadow-sm mb-8" data-aos="fade-up">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Digdaya Hackathon 2026
+                    Project Akhir Praktikum Laravel • UAS Pemrograman Web
                 </div>
                 
                 <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.1] mb-6" data-aos="fade-up" data-aos-delay="100">
@@ -41,7 +41,7 @@
                 </h1>
                 
                 <p class="text-lg text-slate-500 font-medium leading-relaxed mb-10 max-w-xl" data-aos="fade-up" data-aos-delay="200">
-                    Empat mahasiswa dari dua universitas berbeda, bersatu dalam satu misi: membangun ekosistem digital modern untuk membebaskan anak Indonesia dari stunting.
+                    Lima mahasiswa Program Studi Teknologi Informasi UIN Ar-Raniry Banda Aceh, berkolaborasi dalam Project Akhir Praktikum Laravel (UAS Pemrograman Web) untuk membangun sistem pemantauan gizi balita berbasis Posyandu.
                 </p>
                 
                 <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="300">
@@ -54,24 +54,40 @@
                 </div>
             </div>
 
-            {{-- Right Content (Perfect Frame for 4 People) --}}
+            {{-- Right Content (Clean Info Card without Photo) --}}
             <div class="w-full lg:w-1/2 mt-12 lg:mt-0 relative" data-aos="fade-left" data-aos-delay="400">
-                <div class="relative w-full aspect-square lg:aspect-[4/5] xl:aspect-[3/4] max-h-[380px] lg:max-h-[500px] max-w-[420px] ml-auto rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] border-4 lg:border-8 border-white group">
-                    {{-- object-[center_35%] optimally crops the image to show all 4 people's faces --}}
-                    <img src="{{ asset('images/team/team2.jpeg') }}" class="absolute inset-0 w-full h-full object-cover object-[center_35%] group-hover:scale-105 transition-transform duration-1000 ease-out" alt="NutriGen Team 19JLP">
-                    
-                    {{-- Gradient overlay at the bottom for text readability --}}
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    
-                    {{-- 19JLP Team Tag --}}
-                    <div class="absolute bottom-6 left-6 right-6 lg:bottom-10 lg:left-10 lg:right-10 z-10 flex items-end justify-between">
-                        <div>
-                            <div class="text-emerald-300 font-bold text-[10px] lg:text-xs uppercase tracking-widest mb-1 lg:mb-2">We Are</div>
-                            <h3 class="text-white font-black text-3xl lg:text-5xl leading-none tracking-tight">19JLP <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Team</span></h3>
+                <div class="relative w-full max-w-[440px] ml-auto rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(16,185,129,0.15)] border-4 lg:border-8 border-white bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-900 p-8 lg:p-10 text-white">
+                    <div class="absolute top-0 right-0 w-56 h-56 bg-emerald-400/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-56 h-56 bg-cyan-400/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col justify-between min-h-[320px] lg:min-h-[380px]">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-11 h-11 object-contain bg-white rounded-xl p-1.5 shadow-md" alt="UIN Ar-Raniry">
+                                <div>
+                                    <p class="text-xs font-bold text-emerald-300 uppercase tracking-wider">UIN Ar-Raniry</p>
+                                    <p class="text-[11px] text-slate-300 font-medium">Teknologi Informasi</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-[11px] font-bold text-emerald-200">5 Mahasiswa</span>
                         </div>
-                        <div class="hidden sm:flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-white text-xs font-bold">Hackathon 2026</span>
+
+                        <div class="my-8">
+                            <div class="text-emerald-300 font-bold text-xs uppercase tracking-widest mb-2">Project Akhir Praktikum Laravel</div>
+                            <h3 class="text-white font-black text-3xl lg:text-4xl leading-tight tracking-tight mb-3">
+                                Kelompok <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">NutriGen</span>
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Aplikasi web pemantauan status gizi balita berbasis Laravel MVC, autentikasi multi-role, operasi CRUD lengkap, dan database relasional MySQL.
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 border-t border-white/10">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold text-white">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                UAS Pemrograman Web
+                            </span>
+                            <span class="text-xs font-semibold text-emerald-300">Laravel 10 • MySQL</span>
                         </div>
                     </div>
                 </div>
@@ -150,21 +166,20 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="flex flex-wrap justify-center gap-8">
 
                 {{-- Member 1 --}}
-                <div class="bg-white rounded-[3rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(16,185,129,0.12)] hover:-translate-y-3 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="relative w-36 h-36 mb-8">
-                        <div class="absolute inset-0 bg-emerald-100 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500 opacity-50 group-hover:opacity-80"></div>
-                        <img src="{{ asset('images/team/member-1.png') }}" class="absolute inset-0 w-full h-full object-cover object-[center_10%] rounded-full border-4 border-white shadow-lg filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" alt="Naufal">
+                <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(16,185,129,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform duration-300">
+                        01
                     </div>
-                    <div class="inline-flex px-4 py-1.5 bg-emerald-50 text-emerald-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-5">Frontend Developer</div>
-                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">M. Naufal<br>Alifaturafif</h3>
+                    <div class="inline-flex px-4 py-1.5 bg-emerald-50 text-emerald-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-4">Frontend Developer</div>
+                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Muhammad Naufal<br>Alifaturafif</h3>
                     <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8 flex-grow">
-                        Mengubah kompleksitas menjadi antarmuka yang indah, responsif, dan mudah dipahami.
+                        Merancang antarmuka Blade & Tailwind CSS yang responsif, modern, dan mudah digunakan di seluruh portal.
                     </p>
                     <div class="flex items-center gap-3 pt-6 border-t border-slate-100 w-full justify-center">
-                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain transition-all duration-500" alt="UIN Ar-Raniry">
                         <div class="text-left">
                             <p class="text-slate-900 font-bold text-xs">UIN Ar-Raniry</p>
                             <p class="text-slate-400 text-[10px]">Teknologi Informasi</p>
@@ -173,38 +188,36 @@
                 </div>
 
                 {{-- Member 2 --}}
-                <div class="bg-white rounded-[3rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(6,182,212,0.12)] hover:-translate-y-3 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="relative w-36 h-36 mb-8">
-                        <div class="absolute inset-0 bg-cyan-100 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500 opacity-50 group-hover:opacity-80"></div>
-                        <img src="{{ asset('images/team/member-2.jpeg') }}" class="absolute inset-0 w-full h-full object-cover object-[center_10%] rounded-full border-4 border-white shadow-lg filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" alt="Bintang">
+                <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(6,182,212,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="150">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-500 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                        02
                     </div>
-                    <div class="inline-flex px-4 py-1.5 bg-cyan-50 text-cyan-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-5">Backend Developer</div>
-                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Bintang Naufal<br>Fayazzi</h3>
+                    <div class="inline-flex px-4 py-1.5 bg-cyan-50 text-cyan-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-4">Backend & MVC</div>
+                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Imam<br>Alkhalish</h3>
                     <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8 flex-grow">
-                        Arsitek di balik ketahanan sistem. Merancang struktur database dan API berkinerja tinggi.
+                        Mengembangkan controller, routing, validasi input, dan operasi CRUD pada portal Kader & Puskesmas.
                     </p>
                     <div class="flex items-center gap-3 pt-6 border-t border-slate-100 w-full justify-center">
-                        <img src="{{ asset('images/universities/usk.svg') }}" class="w-8 h-8 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain transition-all duration-500" alt="UIN Ar-Raniry">
                         <div class="text-left">
-                            <p class="text-slate-900 font-bold text-xs">Universitas Syiah Kuala</p>
-                            <p class="text-slate-400 text-[10px]">Manajemen Informatika</p>
+                            <p class="text-slate-900 font-bold text-xs">UIN Ar-Raniry</p>
+                            <p class="text-slate-400 text-[10px]">Teknologi Informasi</p>
                         </div>
                     </div>
                 </div>
 
                 {{-- Member 3 --}}
-                <div class="bg-white rounded-[3rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(139,92,246,0.12)] hover:-translate-y-3 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="300">
-                    <div class="relative w-36 h-36 mb-8">
-                        <div class="absolute inset-0 bg-violet-100 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500 opacity-50 group-hover:opacity-80"></div>
-                        <img src="{{ asset('images/team/member-3.jpeg') }}" class="absolute inset-0 w-full h-full object-cover object-[center_10%] rounded-full border-4 border-white shadow-lg filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" alt="Riyan">
+                <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(139,92,246,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-500 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg shadow-violet-500/20 group-hover:scale-110 transition-transform duration-300">
+                        03
                     </div>
-                    <div class="inline-flex px-4 py-1.5 bg-violet-50 text-violet-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-5">Project Lead & UI/UX</div>
-                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Riyan Arya<br>Syahputra</h3>
+                    <div class="inline-flex px-4 py-1.5 bg-violet-50 text-violet-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-4">Database & ERD</div>
+                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Ulwais<br>Alkarni</h3>
                     <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8 flex-grow">
-                        Mengatur visi strategi platform dan merancang alur pengalaman (UX) yang paling sesuai.
+                        Merancang skema relasi database (ERD), migration, seeder demo, serta relasi antar model Eloquent.
                     </p>
                     <div class="flex items-center gap-3 pt-6 border-t border-slate-100 w-full justify-center">
-                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain transition-all duration-500" alt="UIN Ar-Raniry">
                         <div class="text-left">
                             <p class="text-slate-900 font-bold text-xs">UIN Ar-Raniry</p>
                             <p class="text-slate-400 text-[10px]">Teknologi Informasi</p>
@@ -213,18 +226,36 @@
                 </div>
 
                 {{-- Member 4 --}}
-                <div class="bg-white rounded-[3rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(245,158,11,0.12)] hover:-translate-y-3 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="400">
-                    <div class="relative w-36 h-36 mb-8">
-                        <div class="absolute inset-0 bg-amber-100 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500 opacity-50 group-hover:opacity-80"></div>
-                        <img src="{{ asset('images/team/member-4.jpeg') }}" class="absolute inset-0 w-full h-full object-cover object-[center_10%] rounded-full border-4 border-white shadow-lg filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" alt="Risky">
+                <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(245,158,11,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="250">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform duration-300">
+                        04
                     </div>
-                    <div class="inline-flex px-4 py-1.5 bg-amber-50 text-amber-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-5">Business Analyst</div>
-                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Risky Husnaa<br>Mulyadi</h3>
+                    <div class="inline-flex px-4 py-1.5 bg-amber-50 text-amber-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-4">System Analyst & QA</div>
+                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Al<br>Muttaqin</h3>
                     <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8 flex-grow">
-                        Menerjemahkan aturan medis ke dalam logika. Memastikan setiap algoritma valid secara klinis.
+                        Menganalisis kebutuhan fungsional sistem, standar WHO 2006, serta pengujian fitur aplikasi.
                     </p>
                     <div class="flex items-center gap-3 pt-6 border-t border-slate-100 w-full justify-center">
-                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain transition-all duration-500" alt="UIN Ar-Raniry">
+                        <div class="text-left">
+                            <p class="text-slate-900 font-bold text-xs">UIN Ar-Raniry</p>
+                            <p class="text-slate-400 text-[10px]">Teknologi Informasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Member 5 --}}
+                <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-slate-100 hover:shadow-[0_40px_80px_rgba(16,185,129,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg shadow-teal-500/20 group-hover:scale-110 transition-transform duration-300">
+                        05
+                    </div>
+                    <div class="inline-flex px-4 py-1.5 bg-teal-50 text-teal-600 font-bold text-[10px] uppercase tracking-widest rounded-full mb-4">Project Lead & UI/UX</div>
+                    <h3 class="text-xl font-black text-slate-900 mb-3 leading-tight">Riyan Arya<br>Syahputra</h3>
+                    <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8 flex-grow">
+                        Mengatur alur sistem dan merancang pengalaman pengguna (UX) untuk Kader, Puskesmas, dan Orang Tua.
+                    </p>
+                    <div class="flex items-center gap-3 pt-6 border-t border-slate-100 w-full justify-center">
+                        <img src="{{ asset('images/universities/uin-arraniry.svg') }}" class="w-8 h-8 object-contain transition-all duration-500" alt="UIN Ar-Raniry">
                         <div class="text-left">
                             <p class="text-slate-900 font-bold text-xs">UIN Ar-Raniry</p>
                             <p class="text-slate-400 text-[10px]">Teknologi Informasi</p>
@@ -247,16 +278,16 @@
                     <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:bg-emerald-100 transition-transform">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     </div>
-                    <h4 class="text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-cyan-500 mb-2">4</h4>
-                    <p class="text-slate-500 font-bold text-sm">Dedicated Students</p>
+                    <h4 class="text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-cyan-500 mb-2">5</h4>
+                    <p class="text-slate-500 font-bold text-sm">Anggota Kelompok</p>
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 text-center hover:shadow-md hover:-translate-y-1 hover:border-sky-200 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="200">
                     <div class="w-14 h-14 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:bg-sky-100 transition-transform">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                     </div>
-                    <h4 class="text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-500 mb-2">2</h4>
-                    <p class="text-slate-500 font-bold text-sm">Top Universities</p>
+                    <h4 class="text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-500 mb-2">UIN</h4>
+                    <p class="text-slate-500 font-bold text-sm">Ar-Raniry Banda Aceh</p>
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 text-center hover:shadow-md hover:-translate-y-1 hover:border-violet-200 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="300">

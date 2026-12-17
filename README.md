@@ -81,7 +81,7 @@ WA_DRIVER=fonnte   # kirim nyata gratis (butuh FONNTE_TOKEN dari fonnte.com)
 
 ---
 
-## 🎬 Persiapan Demo (Hackathon)
+## 🎬 Persiapan Demo (UAS Pemrograman Web)
 
 ### Akun demo (hasil seeder)
 Semua password default **`password`**, kecuali Super Admin.
@@ -145,9 +145,16 @@ tests/Feature/               (BalitaCrudTest, JadwalCrudTest, JadwalNotifTest, .
 
 ---
 
+## 🗄️ Database & ERD
+
+Aplikasi menggunakan 12 tabel relasional di MySQL (`users`, `puskesmas`, `posyandus`, `kaders`, `orang_tuas`, `balitas`, `sesi_posyandus`, `pengukurans`, `jadwals`, `notification_logs`, `audit_logs`, `settings`).
+Dokumentasi lengkap diagram relasi & kardinalitas tersedia di [`docs/ERD.md`](docs/ERD.md).
+
+---
+
 ## 📄 Lisensi
 
-Untuk keperluan hackathon / internal. Kredensial demo (login kader) disediakan di seeder.
+Dikembangkan untuk **Project Akhir Praktikum Laravel (UAS Pemrograman Web)**. Kredensial demo disediakan di seeder.
 
 ---
 
