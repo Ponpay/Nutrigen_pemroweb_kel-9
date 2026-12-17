@@ -324,7 +324,7 @@
 
             {{-- Sleek Dock Pill Switcher --}}
             <div class="flex justify-center mb-10">
-                <div class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-inner">
+                <div class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-emerald-50/70 border border-emerald-100 shadow-inner">
                     @foreach([
                         ['id' => 'kader', 'num' => '01', 'label' => 'Kader'],
                         ['id' => 'puskesmas', 'num' => '02', 'label' => 'Puskesmas'],
@@ -333,18 +333,18 @@
                     ] as $item)
                     <button type="button" @click="tab = '{{ $item['id'] }}'"
                             :class="tab === '{{ $item['id'] }}'
-                                ? 'bg-slate-900 text-white shadow-md shadow-slate-900/15'
-                                : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'"
+                                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25'
+                                : 'text-slate-600 hover:text-emerald-700 hover:bg-white/80'"
                             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300">
-                        <span class="text-[11px] font-mono tabular-nums opacity-60">{{ $item['num'] }}</span>
+                        <span class="text-[11px] font-mono tabular-nums opacity-75">{{ $item['num'] }}</span>
                         <span>{{ $item['label'] }}</span>
                     </button>
                     @endforeach
                 </div>
             </div>
 
-            {{-- Two-Tone Modern Showcase Card --}}
-            <div class="rounded-[2.5rem] bg-white border border-slate-200/80 p-3 sm:p-4 shadow-[0_30px_80px_-24px_rgba(15,23,42,0.14)]">
+            {{-- Luminous Modern Showcase Card --}}
+            <div class="rounded-[2.5rem] bg-white border border-emerald-100/80 p-3 sm:p-4 shadow-[0_30px_80px_-24px_rgba(16,185,129,0.22)]">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
                     {{-- Left Story Column (Spacious & Simple) --}}
@@ -360,7 +360,7 @@
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                     01 · Kader Posyandu
                                 </span>
-                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                <h3 class="text-3xl font-extrabold text-slate-800 tracking-tight leading-[1.15]">
                                     Catat timbang dalam detik
                                 </h3>
                                 <p class="text-slate-500 text-base leading-relaxed">
@@ -377,7 +377,7 @@
                                     <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
                                     02 · Ahli Gizi Puskesmas
                                 </span>
-                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                <h3 class="text-3xl font-extrabold text-slate-800 tracking-tight leading-[1.15]">
                                     Validasi klinis akurat
                                 </h3>
                                 <p class="text-slate-500 text-base leading-relaxed">
@@ -394,7 +394,7 @@
                                     <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
                                     03 · Orang Tua (E-KIA)
                                 </span>
-                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                <h3 class="text-3xl font-extrabold text-slate-800 tracking-tight leading-[1.15]">
                                     Pantau kurva via WhatsApp
                                 </h3>
                                 <p class="text-slate-500 text-base leading-relaxed">
@@ -407,11 +407,11 @@
                                  x-transition:enter-start="opacity-0 translate-y-2"
                                  x-transition:enter-end="opacity-100 translate-y-0"
                                  class="space-y-4">
-                                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-700">
+                                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-600">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                     04 · Super Admin Dinkes
                                 </span>
-                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                <h3 class="text-3xl font-extrabold text-slate-800 tracking-tight leading-[1.15]">
                                     Kendali lintas wilayah
                                 </h3>
                                 <p class="text-slate-500 text-base leading-relaxed">
@@ -423,30 +423,30 @@
                         {{-- Action + Stepper Footer --}}
                         <div class="pt-8 mt-8 border-t border-slate-100 flex items-center justify-between gap-4">
                             <a href="{{ route('login') }}"
-                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-emerald-600 text-white text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-slate-900/10">
+                               class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-emerald-500/25">
                                 Buka Portal
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>
 
                             <div class="flex items-center gap-1.5">
                                 <button type="button" @click="prevTab()" aria-label="Peran sebelumnya"
-                                        class="w-9 h-9 rounded-full border border-slate-200 hover:border-slate-900 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors">
+                                        class="w-9 h-9 rounded-full border border-emerald-200 hover:border-emerald-500 text-slate-500 hover:text-emerald-600 flex items-center justify-center transition-colors">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
                                 <button type="button" @click="nextTab()" aria-label="Peran berikutnya"
-                                        class="w-9 h-9 rounded-full border border-slate-200 hover:border-slate-900 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors">
+                                        class="w-9 h-9 rounded-full border border-emerald-200 hover:border-emerald-500 text-slate-500 hover:text-emerald-600 flex items-center justify-center transition-colors">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    {{-- Right Dark Kinetic Visual Stage --}}
-                    <div class="lg:col-span-7 relative rounded-[2rem] bg-slate-950 text-white p-8 sm:p-10 min-h-[340px] flex items-center justify-center overflow-hidden">
-                        {{-- Subtle Ambient Mesh & Dot Grid --}}
-                        <div class="absolute inset-0 bg-[radial-gradient(rgba(16,185,129,0.18)_1px,transparent_1px)] [background-size:22px_22px] opacity-40 pointer-events-none"></div>
-                        <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
-                        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                    {{-- Right Luminous Emerald-Teal-Cyan Gradient Visual Stage (No Black!) --}}
+                    <div class="lg:col-span-7 relative rounded-[2rem] bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white p-8 sm:p-10 min-h-[340px] flex items-center justify-center overflow-hidden shadow-inner">
+                        {{-- Subtle Ambient Light & White Dot Grid --}}
+                        <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.28)_1px,transparent_1px)] [background-size:22px_22px] opacity-35 pointer-events-none"></div>
+                        <div class="absolute -top-24 -right-24 w-72 h-72 bg-white/20 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-300/25 rounded-full blur-3xl pointer-events-none"></div>
 
                         {{-- VISUAL 1: KADER (Double-Ring Orbital WHO Gauge) --}}
                         <div x-show="tab === 'kader'"
@@ -455,36 +455,36 @@
                              x-transition:enter-end="opacity-100 scale-100"
                              class="relative w-full h-full flex items-center justify-center z-10">
 
-                            <div class="float-anim absolute top-0 left-0 sm:left-4 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-2xl shadow-lg">
-                                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Berat Badan</p>
+                            <div class="float-anim absolute top-0 left-0 sm:left-4 bg-white/15 backdrop-blur-md border border-white/30 px-4 py-2.5 rounded-2xl shadow-lg">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-50">Berat Badan</p>
                                 <p class="text-lg font-black text-white tabular-nums">10.1 kg</p>
                             </div>
 
                             <div class="relative w-56 h-56 flex items-center justify-center">
                                 <svg viewBox="0 0 140 140" class="w-full h-full">
                                     {{-- Rotating Outer Calibration Ring --}}
-                                    <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 6" class="anim-spin-slow" />
+                                    <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 6" class="anim-spin-slow" />
                                     {{-- Track & Sweeping Arc --}}
                                     <g class="-rotate-90 origin-center">
-                                        <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="11" />
+                                        <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="11" />
                                         <circle cx="70" cy="70" r="52" fill="none" stroke="url(#kaderGlow)" stroke-width="11" stroke-linecap="round"
                                                 :class="tab === 'kader' ? 'anim-gauge' : ''" />
                                     </g>
                                     <defs>
                                         <linearGradient id="kaderGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                                            <stop offset="0%" stop-color="#34d399" />
-                                            <stop offset="100%" stop-color="#22d3ee" />
+                                            <stop offset="0%" stop-color="#ffffff" />
+                                            <stop offset="100%" stop-color="#a7f3d0" />
                                         </linearGradient>
                                     </defs>
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                                     <span class="text-3xl font-black text-white tabular-nums tracking-tight">+0.24</span>
-                                    <span class="text-[11px] font-bold text-emerald-300 mt-1">Z-Score Normal</span>
+                                    <span class="text-[11px] font-bold text-emerald-50 mt-1">Z-Score Normal</span>
                                 </div>
                             </div>
 
-                            <div class="float-anim-2 absolute bottom-0 right-0 sm:right-4 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-2xl shadow-lg">
-                                <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Tinggi Badan</p>
+                            <div class="float-anim-2 absolute bottom-0 right-0 sm:right-4 bg-white/15 backdrop-blur-md border border-white/30 px-4 py-2.5 rounded-2xl shadow-lg">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-50">Tinggi Badan</p>
                                 <p class="text-lg font-black text-white tabular-nums">78.2 cm</p>
                             </div>
                         </div>
@@ -496,25 +496,25 @@
                              x-transition:enter-end="opacity-100 scale-100"
                              class="relative w-full flex flex-col sm:flex-row items-center justify-center gap-6 z-10">
 
-                            <div class="float-anim bg-white/10 backdrop-blur-md border border-white/15 px-6 py-5 rounded-3xl text-center w-44">
-                                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mx-auto mb-3 font-mono font-bold text-sm">01</div>
+                            <div class="float-anim bg-white/15 backdrop-blur-md border border-white/30 px-6 py-5 rounded-3xl text-center w-44 shadow-lg">
+                                <div class="w-10 h-10 rounded-xl bg-white/25 text-white flex items-center justify-center mx-auto mb-3 font-mono font-bold text-sm">01</div>
                                 <p class="text-sm font-bold text-white">Sesi Kader</p>
-                                <p class="text-xs text-slate-400 mt-0.5">Menunggu Review</p>
+                                <p class="text-xs text-emerald-50 mt-0.5">Menunggu Review</p>
                             </div>
 
                             <svg viewBox="0 0 80 24" class="w-16 h-6 hidden sm:block overflow-visible">
-                                <line x1="0" y1="12" x2="72" y2="12" stroke="rgba(52,211,153,0.25)" stroke-width="2" />
-                                <line x1="0" y1="12" x2="72" y2="12" stroke="#34d399" stroke-width="2.5" class="anim-flow-dash" />
-                                <polygon points="70,6 80,12 70,18" fill="#34d399" />
+                                <line x1="0" y1="12" x2="72" y2="12" stroke="rgba(255,255,255,0.3)" stroke-width="2" />
+                                <line x1="0" y1="12" x2="72" y2="12" stroke="#ffffff" stroke-width="2.5" class="anim-flow-dash" />
+                                <polygon points="70,6 80,12 70,18" fill="#ffffff" />
                             </svg>
 
-                            <div class="float-anim-2 relative bg-gradient-to-br from-emerald-500/20 to-teal-500/10 backdrop-blur-md border border-emerald-400/40 px-6 py-5 rounded-3xl text-center w-44 shadow-[0_0_40px_rgba(16,185,129,0.22)]">
-                                <div class="relative w-10 h-10 rounded-xl bg-emerald-400 text-slate-950 flex items-center justify-center mx-auto mb-3">
-                                    <span class="absolute inset-0 rounded-xl bg-emerald-400 animate-ping opacity-30"></span>
+                            <div class="float-anim-2 relative bg-white/20 backdrop-blur-md border border-white/40 px-6 py-5 rounded-3xl text-center w-44 shadow-[0_20px_40px_rgba(13,148,136,0.3)]">
+                                <div class="relative w-10 h-10 rounded-xl bg-white text-teal-600 flex items-center justify-center mx-auto mb-3 shadow-md">
+                                    <span class="absolute inset-0 rounded-xl bg-white animate-ping opacity-35"></span>
                                     <svg class="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 13l4 4L19 7"></path></svg>
                                 </div>
                                 <p class="text-sm font-bold text-white">Tervalidasi</p>
-                                <p class="text-xs text-emerald-300 mt-0.5">E-KIA Terbit</p>
+                                <p class="text-xs text-emerald-50 mt-0.5">E-KIA Terbit</p>
                             </div>
                         </div>
 
@@ -524,30 +524,30 @@
                              x-transition:enter-start="opacity-0 scale-95"
                              x-transition:enter-end="opacity-100 scale-100"
                              class="relative w-full max-w-md z-10">
-                            <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6">
+                            <div class="bg-white/15 backdrop-blur-md border border-white/30 rounded-3xl p-6 shadow-lg">
                                 <div class="flex items-center justify-between mb-5">
                                     <div>
-                                        <p class="text-[10px] font-mono uppercase tracking-wider text-cyan-300">Signed URL E-KIA</p>
+                                        <p class="text-[10px] font-mono uppercase tracking-wider text-emerald-50">Signed URL E-KIA</p>
                                         <p class="text-sm font-bold text-white mt-0.5">Kurva Pertumbuhan WHO</p>
                                     </div>
-                                    <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-[11px] font-bold">Normal</span>
+                                    <span class="px-3 py-1 rounded-full bg-white text-teal-700 text-[11px] font-bold shadow-sm">Normal</span>
                                 </div>
                                 <svg viewBox="0 0 320 125" class="w-full h-36 overflow-visible">
-                                    <rect x="0" y="20" width="320" height="64" rx="10" fill="rgba(16,185,129,0.08)" />
-                                    <line x1="0" y1="52" x2="320" y2="52" stroke="rgba(110,231,183,0.22)" stroke-dasharray="4 4" stroke-width="1.2" />
+                                    <rect x="0" y="20" width="320" height="64" rx="10" fill="rgba(255,255,255,0.12)" />
+                                    <line x1="0" y1="52" x2="320" y2="52" stroke="rgba(255,255,255,0.28)" stroke-dasharray="4 4" stroke-width="1.2" />
                                     <path d="M 16 96 C 85 82, 165 58, 300 26 L 300 108 L 16 108 Z" fill="url(#ibuArea)" :class="tab === 'ibu' ? 'anim-area' : ''" />
                                     <path d="M 16 96 C 85 82, 165 58, 300 26" fill="none" stroke="url(#ibuLine)" stroke-width="4" stroke-linecap="round"
                                           :class="tab === 'ibu' ? 'anim-draw-curve' : ''" />
-                                    <circle cx="300" cy="26" r="12" fill="#34d399" opacity="0.28" class="animate-ping" />
-                                    <circle cx="300" cy="26" r="5.5" fill="#34d399" stroke="#020617" stroke-width="2.5" />
+                                    <circle cx="300" cy="26" r="12" fill="#ffffff" opacity="0.35" class="animate-ping" />
+                                    <circle cx="300" cy="26" r="5.5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5" />
                                     <defs>
                                         <linearGradient id="ibuLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                                            <stop offset="0%" stop-color="#22d3ee" />
-                                            <stop offset="100%" stop-color="#34d399" />
+                                            <stop offset="0%" stop-color="#e0f2fe" />
+                                            <stop offset="100%" stop-color="#ffffff" />
                                         </linearGradient>
                                         <linearGradient id="ibuArea" x1="0%" y1="0%" x2="0%" y2="100%">
-                                            <stop offset="0%" stop-color="rgba(52,211,153,0.32)" />
-                                            <stop offset="100%" stop-color="rgba(52,211,153,0)" />
+                                            <stop offset="0%" stop-color="rgba(255,255,255,0.35)" />
+                                            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
                                         </linearGradient>
                                     </defs>
                                 </svg>
@@ -560,29 +560,29 @@
                              x-transition:enter-start="opacity-0 scale-95"
                              x-transition:enter-end="opacity-100 scale-100"
                              class="relative w-full max-w-md z-10">
-                            <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6">
+                            <div class="bg-white/15 backdrop-blur-md border border-white/30 rounded-3xl p-6 shadow-lg">
                                 <div class="flex items-center justify-between mb-6">
-                                    <span class="text-xs font-bold text-slate-300">Cakupan Posyandu</span>
-                                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 font-mono text-[11px]">12 Tabel · RBAC</span>
+                                    <span class="text-xs font-bold text-white">Cakupan Posyandu</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-white text-teal-700 font-mono text-[11px] font-bold shadow-sm">12 Tabel · RBAC</span>
                                 </div>
-                                <div class="flex items-end justify-center gap-7 h-40 border-b border-white/10 pb-2">
+                                <div class="flex items-end justify-center gap-7 h-40 border-b border-white/25 pb-2">
                                     <div class="flex flex-col items-center gap-2 h-full justify-end">
-                                        <span class="text-xs font-bold text-emerald-300 tabular-nums">92%</span>
-                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-emerald-500 to-teal-300 h-[85%] shadow-[0_0_24px_rgba(16,185,129,0.35)]"
+                                        <span class="text-xs font-bold text-white tabular-nums">92%</span>
+                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-white/80 to-white h-[85%] shadow-[0_0_24px_rgba(255,255,255,0.35)]"
                                              :class="tab === 'admin' ? 'anim-bar' : ''" style="animation-delay: 0ms;"></div>
                                     </div>
                                     <div class="flex flex-col items-center gap-2 h-full justify-end">
-                                        <span class="text-xs font-bold text-teal-300 tabular-nums">85%</span>
-                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-teal-500 to-cyan-300 h-[72%] shadow-[0_0_24px_rgba(20,184,166,0.3)]"
+                                        <span class="text-xs font-bold text-white tabular-nums">85%</span>
+                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-emerald-100/80 to-white h-[72%] shadow-[0_0_24px_rgba(255,255,255,0.28)]"
                                              :class="tab === 'admin' ? 'anim-bar' : ''" style="animation-delay: 140ms;"></div>
                                     </div>
                                     <div class="flex flex-col items-center gap-2 h-full justify-end">
-                                        <span class="text-xs font-bold text-cyan-300 tabular-nums">78%</span>
-                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-cyan-500 to-sky-300 h-[62%] shadow-[0_0_24px_rgba(6,182,212,0.3)]"
+                                        <span class="text-xs font-bold text-white tabular-nums">78%</span>
+                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-cyan-100/80 to-white h-[62%] shadow-[0_0_24px_rgba(255,255,255,0.25)]"
                                              :class="tab === 'admin' ? 'anim-bar' : ''" style="animation-delay: 280ms;"></div>
                                     </div>
                                 </div>
-                                <div class="flex justify-center gap-7 text-[11px] font-medium text-slate-400 pt-3">
+                                <div class="flex justify-center gap-7 text-[11px] font-semibold text-emerald-50 pt-3">
                                     <span class="w-12 text-center">Lampulo</span>
                                     <span class="w-12 text-center">Peunayong</span>
                                     <span class="w-12 text-center">Bandar Baru</span>
