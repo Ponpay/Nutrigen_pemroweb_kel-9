@@ -51,16 +51,21 @@
     .about-img-card { background: linear-gradient(135deg, #10b981, #06b6d4); }
     
     /* Floating & Showcase Visual Animations */
-    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes flowDash { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
     @keyframes drawCurve { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+    @keyframes areaReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes gaugeSweep { from { stroke-dashoffset: 330; } to { stroke-dashoffset: 72; } }
-    @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-    @keyframes pulseTravel { 0% { offset-distance: 0%; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-    .float-anim { animation: floatY 6s ease-in-out infinite; }
-    .float-anim-2 { animation: floatY 7s ease-in-out infinite; animation-delay: -2s; }
-    .anim-draw-curve { stroke-dasharray: 420; animation: drawCurve 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-gauge { stroke-dasharray: 330; animation: gaugeSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-bar { transform-origin: bottom; animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes barGrow { from { transform: scaleY(0); opacity: 0.3; } to { transform: scaleY(1); opacity: 1; } }
+    .float-anim { animation: floatY 5.5s ease-in-out infinite; }
+    .float-anim-2 { animation: floatY 6.8s ease-in-out infinite; animation-delay: -2.2s; }
+    .anim-spin-slow { transform-origin: 70px 70px; animation: spinSlow 24s linear infinite; }
+    .anim-flow-dash { stroke-dasharray: 8 8; animation: flowDash 1s linear infinite; }
+    .anim-draw-curve { stroke-dasharray: 420; animation: drawCurve 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-area { animation: areaReveal 0.9s ease-out 0.25s both; }
+    .anim-gauge { stroke-dasharray: 330; animation: gaugeSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-bar { transform-origin: bottom; animation: barGrow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 </style>
 @endpush
@@ -290,235 +295,305 @@
     </section>
 
     {{-- =============================================
-         SECTION 5: SIMPLE ANIMATED PORTAL SHOWCASE
+         SECTION 5: MODERN KINETIC PORTAL SHOWCASE
     ============================================== --}}
-    <section id="video-demo" class="py-24 sm:py-32 bg-white border-t border-slate-100" x-data="{ tab: 'kader' }">
+    <section id="video-demo" class="py-24 sm:py-32 bg-white border-t border-slate-100"
+             x-data="{
+                tab: 'kader',
+                order: ['kader', 'puskesmas', 'ibu', 'admin'],
+                nextTab() {
+                    const i = this.order.indexOf(this.tab);
+                    this.tab = this.order[(i + 1) % this.order.length];
+                },
+                prevTab() {
+                    const i = this.order.indexOf(this.tab);
+                    this.tab = this.order[(i - 1 + this.order.length) % this.order.length];
+                }
+             }">
         <div class="max-w-5xl mx-auto px-6 lg:px-8">
 
             {{-- Clean Centered Heading --}}
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-[-0.03em] leading-tight mb-3">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-slate-900 tracking-[-0.03em] leading-tight mb-3">
                     Satu Alur. Empat Peran.
                 </h2>
                 <p class="text-slate-500 text-base sm:text-lg font-medium">
-                    Pilih peran di bawah untuk melihat bagaimana NutriGen bekerja.
+                    Pilih peran untuk melihat cara NutriGen bekerja dari hulu ke hilir.
                 </p>
             </div>
 
-            {{-- Minimal Pill Switcher --}}
-            <div class="flex flex-wrap justify-center gap-2.5 mb-10">
-                @foreach([
-                    ['id' => 'kader', 'label' => 'Kader Posyandu'],
-                    ['id' => 'puskesmas', 'label' => 'Puskesmas'],
-                    ['id' => 'ibu', 'label' => 'Orang Tua'],
-                    ['id' => 'admin', 'label' => 'Super Admin'],
-                ] as $item)
-                <button type="button" @click="tab = '{{ $item['id'] }}'"
-                        :class="tab === '{{ $item['id'] }}'
-                            ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/15 -translate-y-0.5'
-                            : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'"
-                        class="px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300">
-                    {{ $item['label'] }}
-                </button>
-                @endforeach
+            {{-- Sleek Dock Pill Switcher --}}
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-inner">
+                    @foreach([
+                        ['id' => 'kader', 'num' => '01', 'label' => 'Kader'],
+                        ['id' => 'puskesmas', 'num' => '02', 'label' => 'Puskesmas'],
+                        ['id' => 'ibu', 'num' => '03', 'label' => 'Orang Tua'],
+                        ['id' => 'admin', 'num' => '04', 'label' => 'Super Admin'],
+                    ] as $item)
+                    <button type="button" @click="tab = '{{ $item['id'] }}'"
+                            :class="tab === '{{ $item['id'] }}'
+                                ? 'bg-slate-900 text-white shadow-md shadow-slate-900/15'
+                                : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300">
+                        <span class="text-[11px] font-mono tabular-nums opacity-60">{{ $item['num'] }}</span>
+                        <span>{{ $item['label'] }}</span>
+                    </button>
+                    @endforeach
+                </div>
             </div>
 
-            {{-- Single Spacious Visual Stage --}}
-            <div class="relative rounded-[2.25rem] bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 border border-slate-200/80 p-8 sm:p-12 lg:p-14 shadow-[0_28px_70px_-24px_rgba(16,185,129,0.22)] overflow-hidden">
+            {{-- Two-Tone Modern Showcase Card --}}
+            <div class="rounded-[2.5rem] bg-white border border-slate-200/80 p-3 sm:p-4 shadow-[0_30px_80px_-24px_rgba(15,23,42,0.14)]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-                {{-- TAB 1: KADER --}}
-                <div x-show="tab === 'kader'"
-                     x-transition:enter="transition ease-out duration-400"
-                     x-transition:enter-start="opacity-0 translate-y-3"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-5 space-y-5">
-                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">01 · Kader Posyandu</span>
-                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                            Catat timbang dalam hitungan detik
-                        </h3>
-                        <p class="text-slate-500 text-base leading-relaxed">
-                            Input berat dan tinggi badan balita langsung terhitung otomatis ke standar Z-Score WHO 2006.
-                        </p>
-                        <div class="pt-2">
-                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 transition-all duration-300">
-                                Coba Portal Kader
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                            </a>
-                        </div>
-                    </div>
+                    {{-- Left Story Column (Spacious & Simple) --}}
+                    <div class="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-between">
+                        <div>
+                            {{-- Copy per Tab --}}
+                            <div x-show="tab === 'kader'"
+                                 x-transition:enter="transition ease-out duration-300"
+                                 x-transition:enter-start="opacity-0 translate-y-2"
+                                 x-transition:enter-end="opacity-100 translate-y-0"
+                                 class="space-y-4">
+                                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-600">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    01 · Kader Posyandu
+                                </span>
+                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                    Catat timbang dalam detik
+                                </h3>
+                                <p class="text-slate-500 text-base leading-relaxed">
+                                    Input berat dan tinggi balita langsung terhitung otomatis ke standar Z-Score WHO 2006.
+                                </p>
+                            </div>
 
-                    <div class="lg:col-span-7 flex items-center justify-center relative min-h-[260px]">
-                        {{-- Floating Weight Chip --}}
-                        <div class="float-anim absolute top-2 left-4 sm:left-10 bg-white px-4 py-2.5 rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-100 z-20">
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Berat Badan</p>
-                            <p class="text-lg font-black text-slate-900 tabular-nums">10.1 kg</p>
-                        </div>
+                            <div x-show="tab === 'puskesmas'" style="display: none;"
+                                 x-transition:enter="transition ease-out duration-300"
+                                 x-transition:enter-start="opacity-0 translate-y-2"
+                                 x-transition:enter-end="opacity-100 translate-y-0"
+                                 class="space-y-4">
+                                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-600">
+                                    <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                                    02 · Ahli Gizi Puskesmas
+                                </span>
+                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                    Validasi klinis akurat
+                                </h3>
+                                <p class="text-slate-500 text-base leading-relaxed">
+                                    Tinjau sesi penimbangan Posyandu dan setujui status gizi sebelum rapor KIA dikirim.
+                                </p>
+                            </div>
 
-                        {{-- Animated Radial Z-Score Gauge --}}
-                        <div class="relative w-56 h-56 flex items-center justify-center">
-                            <svg viewBox="0 0 140 140" class="w-full h-full -rotate-90">
-                                <circle cx="70" cy="70" r="52" fill="none" stroke="#e2e8f0" stroke-width="12" />
-                                <circle cx="70" cy="70" r="52" fill="none" stroke="url(#kaderGrad)" stroke-width="12" stroke-linecap="round"
-                                        :class="tab === 'kader' ? 'anim-gauge' : ''" />
-                                <defs>
-                                    <linearGradient id="kaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#10b981" />
-                                        <stop offset="100%" stop-color="#06b6d4" />
-                                    </linearGradient>
-                                </defs>
-                            </svg>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                <span class="text-3xl font-black text-slate-900 tabular-nums">+0.24</span>
-                                <span class="text-xs font-bold text-emerald-600 mt-0.5">Z-Score Normal</span>
+                            <div x-show="tab === 'ibu'" style="display: none;"
+                                 x-transition:enter="transition ease-out duration-300"
+                                 x-transition:enter-start="opacity-0 translate-y-2"
+                                 x-transition:enter-end="opacity-100 translate-y-0"
+                                 class="space-y-4">
+                                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-600">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                                    03 · Orang Tua (E-KIA)
+                                </span>
+                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                    Pantau kurva via WhatsApp
+                                </h3>
+                                <p class="text-slate-500 text-base leading-relaxed">
+                                    Buka tautan unik bertanda tangan digital untuk melihat grafik pertumbuhan anak secara aman.
+                                </p>
+                            </div>
+
+                            <div x-show="tab === 'admin'" style="display: none;"
+                                 x-transition:enter="transition ease-out duration-300"
+                                 x-transition:enter-start="opacity-0 translate-y-2"
+                                 x-transition:enter-end="opacity-100 translate-y-0"
+                                 class="space-y-4">
+                                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-700">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    04 · Super Admin Dinkes
+                                </span>
+                                <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                                    Kendali lintas wilayah
+                                </h3>
+                                <p class="text-slate-500 text-base leading-relaxed">
+                                    Monitor capaian seluruh Posyandu, master data faskes, dan jejak audit sistem terpadu.
+                                </p>
                             </div>
                         </div>
 
-                        {{-- Floating Height Chip --}}
-                        <div class="float-anim-2 absolute bottom-2 right-4 sm:right-10 bg-white px-4 py-2.5 rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-100 z-20">
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tinggi Badan</p>
-                            <p class="text-lg font-black text-slate-900 tabular-nums">78.2 cm</p>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- TAB 2: PUSKESMAS --}}
-                <div x-show="tab === 'puskesmas'" style="display: none;"
-                     x-transition:enter="transition ease-out duration-400"
-                     x-transition:enter-start="opacity-0 translate-y-3"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-5 space-y-5">
-                        <span class="text-xs font-bold uppercase tracking-widest text-teal-600">02 · Puskesmas</span>
-                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                            Validasi klinis yang presisi &amp; cepat
-                        </h3>
-                        <p class="text-slate-500 text-base leading-relaxed">
-                            Ahli gizi meninjau sesi Posyandu dan menyetujui status gizi anak sebelum rapor dikirim ke orang tua.
-                        </p>
-                        <div class="pt-2">
-                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-lg shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300">
-                                Coba Portal Puskesmas
+                        {{-- Action + Stepper Footer --}}
+                        <div class="pt-8 mt-8 border-t border-slate-100 flex items-center justify-between gap-4">
+                            <a href="{{ route('login') }}"
+                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-emerald-600 text-white text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-slate-900/10">
+                                Buka Portal
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>
+
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" @click="prevTab()" aria-label="Peran sebelumnya"
+                                        class="w-9 h-9 rounded-full border border-slate-200 hover:border-slate-900 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                                </button>
+                                <button type="button" @click="nextTab()" aria-label="Peran berikutnya"
+                                        class="w-9 h-9 rounded-full border border-slate-200 hover:border-slate-900 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 flex items-center justify-center min-h-[260px]">
-                        <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
-                            <div class="float-anim bg-white px-6 py-5 rounded-3xl shadow-md border border-slate-100 text-center w-44">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3 font-black text-sm">1</div>
-                                <p class="text-sm font-extrabold text-slate-800">Data Kader</p>
+                    {{-- Right Dark Kinetic Visual Stage --}}
+                    <div class="lg:col-span-7 relative rounded-[2rem] bg-slate-950 text-white p-8 sm:p-10 min-h-[340px] flex items-center justify-center overflow-hidden">
+                        {{-- Subtle Ambient Mesh & Dot Grid --}}
+                        <div class="absolute inset-0 bg-[radial-gradient(rgba(16,185,129,0.18)_1px,transparent_1px)] [background-size:22px_22px] opacity-40 pointer-events-none"></div>
+                        <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        {{-- VISUAL 1: KADER (Double-Ring Orbital WHO Gauge) --}}
+                        <div x-show="tab === 'kader'"
+                             x-transition:enter="transition ease-out duration-400"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             class="relative w-full h-full flex items-center justify-center z-10">
+
+                            <div class="float-anim absolute top-0 left-0 sm:left-4 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-2xl shadow-lg">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Berat Badan</p>
+                                <p class="text-lg font-black text-white tabular-nums">10.1 kg</p>
+                            </div>
+
+                            <div class="relative w-56 h-56 flex items-center justify-center">
+                                <svg viewBox="0 0 140 140" class="w-full h-full">
+                                    {{-- Rotating Outer Calibration Ring --}}
+                                    <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 6" class="anim-spin-slow" />
+                                    {{-- Track & Sweeping Arc --}}
+                                    <g class="-rotate-90 origin-center">
+                                        <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="11" />
+                                        <circle cx="70" cy="70" r="52" fill="none" stroke="url(#kaderGlow)" stroke-width="11" stroke-linecap="round"
+                                                :class="tab === 'kader' ? 'anim-gauge' : ''" />
+                                    </g>
+                                    <defs>
+                                        <linearGradient id="kaderGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#34d399" />
+                                            <stop offset="100%" stop-color="#22d3ee" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span class="text-3xl font-black text-white tabular-nums tracking-tight">+0.24</span>
+                                    <span class="text-[11px] font-bold text-emerald-300 mt-1">Z-Score Normal</span>
+                                </div>
+                            </div>
+
+                            <div class="float-anim-2 absolute bottom-0 right-0 sm:right-4 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-2xl shadow-lg">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Tinggi Badan</p>
+                                <p class="text-lg font-black text-white tabular-nums">78.2 cm</p>
+                            </div>
+                        </div>
+
+                        {{-- VISUAL 2: PUSKESMAS (Kinetic Validation Conduit) --}}
+                        <div x-show="tab === 'puskesmas'" style="display: none;"
+                             x-transition:enter="transition ease-out duration-400"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             class="relative w-full flex flex-col sm:flex-row items-center justify-center gap-6 z-10">
+
+                            <div class="float-anim bg-white/10 backdrop-blur-md border border-white/15 px-6 py-5 rounded-3xl text-center w-44">
+                                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mx-auto mb-3 font-mono font-bold text-sm">01</div>
+                                <p class="text-sm font-bold text-white">Sesi Kader</p>
                                 <p class="text-xs text-slate-400 mt-0.5">Menunggu Review</p>
                             </div>
 
-                            <div class="flex items-center gap-1.5 text-emerald-500">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                            </div>
-
-                            <div class="float-anim-2 bg-slate-900 text-white px-6 py-5 rounded-3xl shadow-xl text-center w-44 relative">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center mx-auto mb-3">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                                </div>
-                                <p class="text-sm font-extrabold">Tervalidasi</p>
-                                <p class="text-xs text-emerald-300 mt-0.5">Rapor KIA Terbit</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- TAB 3: ORANG TUA --}}
-                <div x-show="tab === 'ibu'" style="display: none;"
-                     x-transition:enter="transition ease-out duration-400"
-                     x-transition:enter-start="opacity-0 translate-y-3"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-5 space-y-5">
-                        <span class="text-xs font-bold uppercase tracking-widest text-cyan-600">03 · Orang Tua (E-KIA)</span>
-                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                            Pantau kurva anak dari WhatsApp
-                        </h3>
-                        <p class="text-slate-500 text-base leading-relaxed">
-                            Orang tua membuka tautan unik bertanda tangan digital untuk melihat grafik pertumbuhan WHO secara aman.
-                        </p>
-                        <div class="pt-2">
-                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow-lg shadow-cyan-500/25 hover:-translate-y-0.5 transition-all duration-300">
-                                Coba Portal Ibu
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7 flex items-center justify-center min-h-[260px]">
-                        <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-xl shadow-cyan-500/10 border border-slate-100">
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="text-xs font-bold text-slate-500">Kurva Pertumbuhan WHO</span>
-                                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Normal</span>
-                            </div>
-                            <svg viewBox="0 0 320 120" class="w-full h-36 overflow-visible">
-                                <rect x="0" y="22" width="320" height="62" rx="10" fill="#ecfdf5" />
-                                <path d="M 16 92 C 80 78, 160 58, 300 28" fill="none" stroke="url(#curveGrad)" stroke-width="4" stroke-linecap="round"
-                                      :class="tab === 'ibu' ? 'anim-draw-curve' : ''" />
-                                <circle cx="300" cy="28" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2.5" />
-                                <circle cx="300" cy="28" r="11" fill="#10b981" opacity="0.25" class="animate-ping" />
-                                <defs>
-                                    <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#06b6d4" />
-                                        <stop offset="100%" stop-color="#10b981" />
-                                    </linearGradient>
-                                </defs>
+                            <svg viewBox="0 0 80 24" class="w-16 h-6 hidden sm:block overflow-visible">
+                                <line x1="0" y1="12" x2="72" y2="12" stroke="rgba(52,211,153,0.25)" stroke-width="2" />
+                                <line x1="0" y1="12" x2="72" y2="12" stroke="#34d399" stroke-width="2.5" class="anim-flow-dash" />
+                                <polygon points="70,6 80,12 70,18" fill="#34d399" />
                             </svg>
-                        </div>
-                    </div>
-                </div>
 
-                {{-- TAB 4: SUPER ADMIN --}}
-                <div x-show="tab === 'admin'" style="display: none;"
-                     x-transition:enter="transition ease-out duration-400"
-                     x-transition:enter-start="opacity-0 translate-y-3"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-5 space-y-5">
-                        <span class="text-xs font-bold uppercase tracking-widest text-slate-500">04 · Super Admin</span>
-                        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                            Kendali penuh lintas wilayah
-                        </h3>
-                        <p class="text-slate-500 text-base leading-relaxed">
-                            Pantau capaian penimbangan seluruh Puskesmas, kelola master data, dan awasi log aktivitas sistem.
-                        </p>
-                        <div class="pt-2">
-                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-emerald-700 text-white text-sm font-bold shadow-lg shadow-slate-900/20 hover:-translate-y-0.5 transition-all duration-300">
-                                Coba Super Admin
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                            </a>
+                            <div class="float-anim-2 relative bg-gradient-to-br from-emerald-500/20 to-teal-500/10 backdrop-blur-md border border-emerald-400/40 px-6 py-5 rounded-3xl text-center w-44 shadow-[0_0_40px_rgba(16,185,129,0.22)]">
+                                <div class="relative w-10 h-10 rounded-xl bg-emerald-400 text-slate-950 flex items-center justify-center mx-auto mb-3">
+                                    <span class="absolute inset-0 rounded-xl bg-emerald-400 animate-ping opacity-30"></span>
+                                    <svg class="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <p class="text-sm font-bold text-white">Tervalidasi</p>
+                                <p class="text-xs text-emerald-300 mt-0.5">E-KIA Terbit</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="lg:col-span-7 flex items-center justify-center min-h-[260px]">
-                        <div class="w-full max-w-md bg-white rounded-3xl p-7 shadow-xl shadow-slate-200/70 border border-slate-100">
-                            <div class="flex items-end justify-center gap-6 h-40">
-                                <div class="flex flex-col items-center gap-2 h-full justify-end">
-                                    <span class="text-xs font-black text-emerald-600 tabular-nums">92%</span>
-                                    <div class="w-12 rounded-2xl bg-gradient-to-t from-emerald-500 to-teal-400 h-[85%]" :class="tab === 'admin' ? 'anim-bar' : ''"></div>
-                                    <span class="text-[11px] font-bold text-slate-400">Lampulo</span>
+                        {{-- VISUAL 3: ORANG TUA (Glowing WHO Growth Curve) --}}
+                        <div x-show="tab === 'ibu'" style="display: none;"
+                             x-transition:enter="transition ease-out duration-400"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             class="relative w-full max-w-md z-10">
+                            <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6">
+                                <div class="flex items-center justify-between mb-5">
+                                    <div>
+                                        <p class="text-[10px] font-mono uppercase tracking-wider text-cyan-300">Signed URL E-KIA</p>
+                                        <p class="text-sm font-bold text-white mt-0.5">Kurva Pertumbuhan WHO</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-[11px] font-bold">Normal</span>
                                 </div>
-                                <div class="flex flex-col items-center gap-2 h-full justify-end">
-                                    <span class="text-xs font-black text-teal-600 tabular-nums">85%</span>
-                                    <div class="w-12 rounded-2xl bg-gradient-to-t from-teal-500 to-cyan-400 h-[72%]" :class="tab === 'admin' ? 'anim-bar' : ''"></div>
-                                    <span class="text-[11px] font-bold text-slate-400">Peunayong</span>
+                                <svg viewBox="0 0 320 125" class="w-full h-36 overflow-visible">
+                                    <rect x="0" y="20" width="320" height="64" rx="10" fill="rgba(16,185,129,0.08)" />
+                                    <line x1="0" y1="52" x2="320" y2="52" stroke="rgba(110,231,183,0.22)" stroke-dasharray="4 4" stroke-width="1.2" />
+                                    <path d="M 16 96 C 85 82, 165 58, 300 26 L 300 108 L 16 108 Z" fill="url(#ibuArea)" :class="tab === 'ibu' ? 'anim-area' : ''" />
+                                    <path d="M 16 96 C 85 82, 165 58, 300 26" fill="none" stroke="url(#ibuLine)" stroke-width="4" stroke-linecap="round"
+                                          :class="tab === 'ibu' ? 'anim-draw-curve' : ''" />
+                                    <circle cx="300" cy="26" r="12" fill="#34d399" opacity="0.28" class="animate-ping" />
+                                    <circle cx="300" cy="26" r="5.5" fill="#34d399" stroke="#020617" stroke-width="2.5" />
+                                    <defs>
+                                        <linearGradient id="ibuLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#22d3ee" />
+                                            <stop offset="100%" stop-color="#34d399" />
+                                        </linearGradient>
+                                        <linearGradient id="ibuArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="rgba(52,211,153,0.32)" />
+                                            <stop offset="100%" stop-color="rgba(52,211,153,0)" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        {{-- VISUAL 4: SUPER ADMIN (Staggered Rising Coverage Bars) --}}
+                        <div x-show="tab === 'admin'" style="display: none;"
+                             x-transition:enter="transition ease-out duration-400"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             class="relative w-full max-w-md z-10">
+                            <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6">
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold text-slate-300">Cakupan Posyandu</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 font-mono text-[11px]">12 Tabel · RBAC</span>
                                 </div>
-                                <div class="flex flex-col items-center gap-2 h-full justify-end">
-                                    <span class="text-xs font-black text-cyan-600 tabular-nums">78%</span>
-                                    <div class="w-12 rounded-2xl bg-gradient-to-t from-cyan-500 to-sky-400 h-[62%]" :class="tab === 'admin' ? 'anim-bar' : ''"></div>
-                                    <span class="text-[11px] font-bold text-slate-400">Bandar Baru</span>
+                                <div class="flex items-end justify-center gap-7 h-40 border-b border-white/10 pb-2">
+                                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                        <span class="text-xs font-bold text-emerald-300 tabular-nums">92%</span>
+                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-emerald-500 to-teal-300 h-[85%] shadow-[0_0_24px_rgba(16,185,129,0.35)]"
+                                             :class="tab === 'admin' ? 'anim-bar' : ''" style="animation-delay: 0ms;"></div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                        <span class="text-xs font-bold text-teal-300 tabular-nums">85%</span>
+                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-teal-500 to-cyan-300 h-[72%] shadow-[0_0_24px_rgba(20,184,166,0.3)]"
+                                             :class="tab === 'admin' ? 'anim-bar' : ''" style="animation-delay: 140ms;"></div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                        <span class="text-xs font-bold text-cyan-300 tabular-nums">78%</span>
+                                        <div class="w-12 rounded-t-2xl bg-gradient-to-t from-cyan-500 to-sky-300 h-[62%] shadow-[0_0_24px_rgba(6,182,212,0.3)]"
+                                             :class="tab === 'admin' ? 'anim-bar' : ''" style="animation-delay: 280ms;"></div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center gap-7 text-[11px] font-medium text-slate-400 pt-3">
+                                    <span class="w-12 text-center">Lampulo</span>
+                                    <span class="w-12 text-center">Peunayong</span>
+                                    <span class="w-12 text-center">Bandar Baru</span>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
-
             </div>
+
         </div>
     </section>
 
