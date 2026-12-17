@@ -210,7 +210,7 @@
     {{-- =============================================
          SECTION 3: ABOUT / PROBLEM (Light Colors Only)
     ============================================== --}}
-    <section class="py-24 bg-white relative overflow-hidden">
+    <section id="how-it-works" class="py-24 bg-white relative overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03] -z-10"></div>
         <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -230,9 +230,9 @@
                     </div>
 
                     {{-- Floating overlay badge --}}
-                    <div class="absolute -bottom-2 right-0 sm:-bottom-6 sm:-right-6 w-16 h-16 sm:w-32 sm:h-32 bg-white rounded-2xl flex flex-col items-center justify-center text-slate-800 shadow-xl shadow-emerald-500/10 border border-emerald-50 z-30 float-anim">
-                        <div class="text-xl sm:text-4xl font-black text-emerald-500 mb-0 sm:mb-1">0</div>
-                        <div class="text-[6px] sm:text-[11px] font-bold text-center text-slate-500 uppercase tracking-wider leading-tight">Toleransi<br>Error Data</div>
+                    <div class="absolute -bottom-3 right-0 sm:-bottom-6 sm:-right-6 w-24 h-24 sm:w-32 sm:h-32 bg-white rounded-2xl flex flex-col items-center justify-center text-slate-800 shadow-xl shadow-emerald-500/10 border border-emerald-50 z-30 float-anim">
+                        <div class="text-2xl sm:text-4xl font-black text-emerald-500 mb-0.5 sm:mb-1">0</div>
+                        <div class="text-[9px] sm:text-[11px] font-bold text-center text-slate-500 uppercase tracking-wider leading-tight">Toleransi<br>Error Data</div>
                     </div>
                 </div>
             </div>
@@ -251,7 +251,7 @@
                     <div class="space-y-6">
                         @foreach([
                             ['c' => 'from-emerald-400 to-teal-400', 'title' => 'Algoritma Validasi Z-Score', 'desc' => 'Sistem menolak otomatis input BB/TB yang tidak masuk akal secara medis.'],
-                            ['c' => 'from-teal-400 to-cyan-400', 'title' => 'Monitoring Hierarkis', 'desc' => 'Data mengalir bersih dari Kader -> Puskesmas -> Dinas Kesehatan.'],
+                            ['c' => 'from-teal-400 to-cyan-400', 'title' => 'Monitoring Hierarkis', 'desc' => 'Data mengalir bersih dari Kader → Puskesmas → Dinas Kesehatan.'],
                             ['c' => 'from-cyan-400 to-blue-400', 'title' => 'Distribusi Otomatis via WhatsApp', 'desc' => 'Orang tua menerima update status gizi anak tanpa birokrasi rumit.'],
                         ] as $c)
                         <div class="flex items-start gap-5">
@@ -277,7 +277,7 @@
     <section class="py-16 bg-gradient-to-r from-emerald-500 to-teal-500 relative overflow-hidden">
         <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[size:3rem_3rem]"></div>
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center divide-x divide-white/20" x-data="{shown:false}" x-intersect="shown=true">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center lg:divide-x divide-white/20" x-data="{shown:false}" x-intersect="shown=true">
                 @foreach([
                     ['num' => '100%', 'label' => 'Paperless', 'sub' => 'Digitalisasi total'],
                     ['num' => '< 3s', 'label' => 'Hitung Z-Score', 'sub' => 'Otomatis presisi'],
@@ -660,7 +660,7 @@
                 <div class="absolute bottom-0 left-0 w-64 h-64 bg-teal-50 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none transition-transform duration-700 group-hover:scale-110"></div>
 
                 <div class="relative z-10">
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight mb-6">Built by <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Kelompok 5 Mahasiswa</span></h2>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight mb-6">Dikembangkan oleh <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Kelompok 9</span></h2>
                     <p class="text-slate-600 leading-relaxed font-medium mb-8 max-w-2xl mx-auto">
                         NutriGen dikembangkan oleh kelompok berisi 5 mahasiswa UIN Ar-Raniry Banda Aceh dalam Project Akhir Praktikum Laravel (UAS Pemrograman Web) untuk menghadirkan solusi digital pemantauan gizi balita dan penanganan stunting berbasis Posyandu.
                     </p>
@@ -671,7 +671,7 @@
                         <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 shadow-sm"><span class="w-2 h-2 rounded-full bg-cyan-500"></span> 5 Anggota Kelompok</span>
                     </div>
 
-                    <a href="{{ route('team') }}" class="bg-gradient-to-r from-slate-800 to-slate-900 hover:from-slate-900 hover:to-black text-white font-bold py-3.5 px-8 rounded-full transition-all duration-300 inline-flex items-center gap-2 text-sm shadow-[0_8px_20px_rgba(15,23,42,0.2)] hover:shadow-[0_8px_25px_rgba(16,185,129,0.25)] hover:-translate-y-0.5">
+                    <a href="{{ route('team') }}" class="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-bold py-3.5 px-8 rounded-full transition-all duration-300 inline-flex items-center gap-2 text-sm shadow-[0_8px_20px_rgba(16,185,129,0.28)] hover:shadow-[0_10px_25px_rgba(16,185,129,0.38)] hover:-translate-y-0.5">
                         Kenali Tim Kami Lebih Dekat <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </a>
                 </div>
